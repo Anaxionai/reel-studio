@@ -11,7 +11,7 @@ const text = rest.join(" ");
 if (!text) throw new Error('Usage: npm run voice -- "Text to speak" [--provider <name>] [--voice <voice>]');
 
 const overrides: Record<string, unknown> = {};
-for (const k of ["voice", "model", "speed"]) if (flags[k]) overrides[k] = flags[k];
+for (const k of ["voice", "model", "speed", "language"]) if (flags[k]) overrides[k] = flags[k];
 const picked = pickTts(loadConfig(), flags.provider, overrides);
 mkdirSync(fromRoot("out"), { recursive: true });
 const out = path.resolve(`${flags.out ?? fromRoot("out", `voice-${picked.provider.name}`)}.${picked.provider.ext}`);

@@ -3,11 +3,12 @@ import type { TtsProvider } from "../types";
 import { deepgram } from "./deepgram";
 import { elevenlabs } from "./elevenlabs";
 import { kokoro } from "./kokoro";
+import { sarvam } from "./sarvam";
 import { windows } from "./windows";
 
 // To add a voice service: write one file exporting a TtsProvider, add it to this list,
 // and give it a block under tts.providers in reel.config.json.
-export const ttsProviders: TtsProvider[] = [kokoro, windows, elevenlabs, deepgram];
+export const ttsProviders: TtsProvider[] = [kokoro, windows, elevenlabs, deepgram, sarvam];
 
 export type PickedTts = { provider: TtsProvider; settings: ProviderSettings };
 

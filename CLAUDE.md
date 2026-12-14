@@ -52,7 +52,7 @@ Scene types:
 - `reel.config.json`: brand theme, default voice provider, fallback order, per-provider settings.
 - `.env`: API keys only (`.env.example` lists them). Never put keys in JSON or commit them.
 - `npm run doctor` shows which tools and providers are usable on this machine. `npm run voice -- "text" --provider <name>` tests a voice.
-- Free by default: Kokoro (local neural voice) then Windows voices; Whisper for transcription. Paid: ElevenLabs, Deepgram.
+- Free by default: Kokoro (local neural voice) then Windows voices; Whisper for transcription. Paid: ElevenLabs, Deepgram, Sarvam (Indian languages; no word timings, so use `"captions": "whisper"`).
 
 ## Extending (follow these patterns; keep each addition to one file plus one registry line)
 
