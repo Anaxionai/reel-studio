@@ -1,11 +1,10 @@
 {
   "id": "openai-stake",
-  "captions": false,
+  "captions": "words",
   "scenes": [
     {
       "type": "insert",
       "look": "dark",
-      "duration": 5.5,
       "kicker": "Someone is ready to buy a slice of",
       "keyword": "OPENAI",
       "sfx": [
@@ -14,9 +13,9 @@
           "name": "whoosh"
         },
         {
-          "at": 2.9,
+          "at": 4.1,
           "name": "impact-bass-1",
-          "volume": 0.6
+          "volume": 0.35
         }
       ],
       "parts": [
@@ -24,7 +23,7 @@
           "part": "pie",
           "percent": 5,
           "label": "5%",
-          "at": 0.3
+          "at": 0.97
         },
         {
           "part": "count",
@@ -34,7 +33,7 @@
           "label": "the price",
           "tone": "white",
           "size": 230,
-          "at": 2.9
+          "at": 4.1
         }
       ],
       "bg": "live",
@@ -42,40 +41,40 @@
       "exit": "whip",
       "punch": [
         {
-          "at": 2.9,
+          "at": 4.1,
           "scale": 1.08
         }
-      ]
+      ],
+      "say": "OpenAI-യുടെ അഞ്ച് ശതമാനം വാങ്ങാൻ ഒരാൾ റെഡി ആണ്. വില? നാൽപ്പത്തിരണ്ട് ബില്യൺ ഡോളർ."
     },
     {
       "type": "slam",
-      "duration": 4.5,
       "enter": "whip",
       "beats": [
         {
           "text": "NOT MICROSOFT.",
-          "at": 0.5
+          "at": 0.99
         },
         {
           "text": "NOT ELON MUSK.",
-          "at": 1.6
+          "at": 1.61
         },
         {
           "text": "NOT EVEN",
-          "at": 2.7,
+          "at": 3.27,
           "tone": "red"
         },
         {
           "text": "A COMPANY.",
-          "at": 3.0,
+          "at": 3.34,
           "tone": "red"
         }
-      ]
+      ],
+      "say": "പക്ഷേ ആൾ Microsoft അല്ല. Elon Musk-ഉം അല്ല. ഒരു company പോലും അല്ല."
     },
     {
       "type": "insert",
       "look": "dark",
-      "duration": 8,
       "kicker": "The reason is",
       "keyword": "AGI",
       "tail": "AI that does most human jobs",
@@ -84,26 +83,26 @@
           "part": "mascot",
           "size": 260,
           "mood": "thinking",
-          "at": 0.8
+          "at": 0.4
         },
         {
           "part": "pill",
           "text": "Experts: very close",
           "tone": "blue",
-          "at": 3.4
+          "at": 4.81
         },
         {
           "part": "text",
           "text": "Whoever holds it runs the next era.",
-          "at": 5.4
+          "at": 7.5
         }
       ],
-      "bg": "live"
+      "bg": "live",
+      "say": "കാരണം… AGI, അതായത് മനുഷ്യൻ ചെയ്യുന്ന മിക്ക ജോലിയും ചെയ്യുന്ന AI, വളരെ അടുത്താണ് എന്നാണ് experts പറയുന്നത്. അത് ആരുടെ കയ്യിൽ ആണോ, അവർ ആണ് next era ഭരിക്കുന്നത്."
     },
     {
       "type": "insert",
       "look": "dark",
-      "duration": 7,
       "kicker": "How it started",
       "keyword": "JUNE. JULY.",
       "tone": "white",
@@ -113,23 +112,23 @@
           "items": [
             {
               "text": "June: a leader wants a stake",
-              "at": 0.5
+              "at": 0.2
             },
             {
               "text": "July: OpenAI makes the offer",
-              "at": 3.0
+              "at": 3.91
             }
           ]
         },
         {
           "part": "row",
-          "at": 4.8,
+          "at": 7.05,
           "parts": [
             {
               "part": "count",
               "to": 5,
               "suffix": "%",
-              "at": 4.8,
+              "at": 7.05,
               "label": "stake",
               "size": 150
             },
@@ -139,19 +138,19 @@
               "prefix": "$",
               "suffix": "B",
               "tone": "white",
-              "at": 5.6,
+              "at": 8.1,
               "label": "value",
               "size": 150
             }
           ]
         }
       ],
-      "bg": "live"
+      "bg": "live",
+      "say": "June-ൽ ഒരു leader പറഞ്ഞു: Big AI companies-ൽ എനിക്ക് ഒരു stake വേണം. July-ൽ OpenAI തന്നെ offer വെച്ചു. അഞ്ച് ശതമാനം. നാൽപ്പത്തിരണ്ട് ബില്യൺ."
     },
     {
       "type": "insert",
       "look": "light",
-      "duration": 4.5,
       "kicker": "But here is",
       "keyword": "THE TWIST",
       "tone": "red",
@@ -172,16 +171,16 @@
         {
           "part": "text",
           "text": "Governments don't usually take shares in private companies.",
-          "at": 1.6
+          "at": 2.18
         }
       ],
       "bg": "live",
-      "enter": "zoom"
+      "enter": "zoom",
+      "say": "പക്ഷേ ഇവിടെ ഒരു twist ഉണ്ട്. സാധാരണ ഒരു government private company-ൽ share എടുക്കാറില്ല."
     },
     {
       "type": "insert",
       "look": "dark",
-      "duration": 5.5,
       "kicker": "It doesn't stop at OpenAI",
       "keyword": "ALL OF THEM",
       "parts": [
@@ -191,38 +190,38 @@
             {
               "text": "OpenAI",
               "tag": "5%",
-              "at": 0.4
+              "at": 0.47
             },
             {
               "text": "Google",
               "tag": "5%",
-              "at": 1.7
+              "at": 2.33
             },
             {
               "text": "Meta",
               "tag": "5%",
-              "at": 2.5
+              "at": 2.67
             },
             {
               "text": "Anthropic",
               "tag": "5%",
-              "at": 3.3
+              "at": 3.27
             }
           ]
         }
       ],
       "bg": "live",
-      "exit": "zoom"
+      "exit": "zoom",
+      "say": "ഇത് OpenAI-ൽ മാത്രം നിൽക്കില്ല. Google. Meta. Anthropic. എല്ലാരും ഇതുപോലെ ചെയ്യണം എന്നാണ് proposal."
     },
     {
       "type": "insert",
       "look": "light",
-      "duration": 7.5,
       "sfx": [
         {
-          "at": 5.4,
+          "at": 6.09,
           "name": "impact-bass-1",
-          "volume": 0.7
+          "volume": 0.35
         }
       ],
       "parts": [
@@ -236,7 +235,7 @@
             "Anthropic"
           ],
           "reveal": {
-            "at": 5.4,
+            "at": 6.09,
             "cell": "USA · 5%",
             "text": "UNITED STATES OF AMERICA",
             "stamp": "USA"
@@ -247,15 +246,15 @@
       "bg": "live",
       "punch": [
         {
-          "at": 5.4,
+          "at": 6.09,
           "scale": 1.12
         }
-      ]
+      ],
+      "say": "Companies private ആയിരിക്കും. പക്ഷേ എല്ലാത്തിന്റെയും shareholder list-ൽ… ഒരു same പേര്. ആ പേര്… United States of America."
     },
     {
       "type": "insert",
       "look": "dark",
-      "duration": 7,
       "kicker": "Where the profit goes",
       "keyword": "WHO GETS PAID?",
       "tone": "white",
@@ -265,18 +264,18 @@
           "from": "A few billionaires",
           "to": "A nation's treasury",
           "turn": {
-            "at": 3.8
+            "at": 4.4
           },
           "at": 0.4
         }
       ],
       "bg": "live",
-      "exit": "whip"
+      "exit": "whip",
+      "say": "ഇതുവരെ AI-യുടെ ലാഭം പോയത് കുറച്ച് billionaires-ന്റെ pocket-ലേക്ക്. ഇത് നടന്നാൽ, ആ ലാഭത്തിന്റെ ഒരു പങ്ക് ഒരു രാജ്യത്തിന്റെ ഖജനാവിലേക്ക്."
     },
     {
       "type": "insert",
       "look": "dark",
-      "duration": 3.5,
       "kicker": "For now it is",
       "keyword": "ONLY TALKS",
       "tone": "white",
@@ -286,57 +285,65 @@
           "part": "pill",
           "text": "Status: proposal",
           "tone": "blue",
-          "at": 0.6
+          "at": 0.89
         }
       ],
       "bg": "live",
-      "enter": "whip"
+      "enter": "whip",
+      "say": "ഇപ്പോഴും ഇത് talks മാത്രം ആണ്. Final അല്ല."
     },
     {
       "type": "slam",
-      "duration": 5.5,
       "mode": "stack",
       "sfx": [
         {
-          "at": 3.0,
+          "at": 4.74,
           "name": "impact-bass-1",
-          "volume": 0.7
+          "volume": 0.35
         }
       ],
       "punch": [
         {
-          "at": 3.0,
+          "at": 4.74,
           "scale": 1.1
         }
       ],
       "beats": [
         {
           "text": "THE WORLD'S",
-          "at": 0.4
+          "at": 2.06
         },
         {
           "text": "BIGGEST AI",
-          "at": 1.0
+          "at": 2.57
         },
         {
           "text": "COMPANY =",
-          "at": 1.6
+          "at": 3.38
         },
         {
           "text": "A COUNTRY.",
-          "at": 3.0,
+          "at": 4.74,
           "tone": "lime"
         }
-      ]
+      ],
+      "say": "പക്ഷേ നടന്നാൽ… ലോകത്തിലെ ഏറ്റവും വലിയ AI company… ഒരു രാജ്യം ആയിരിക്കും."
     },
     {
       "type": "cta",
       "mascot": true,
       "mascotMood": "thinking",
-      "duration": 5,
       "text": "Good or *risky*?",
       "sub": "Should India do this too? Comment.",
-      "enter": "zoom"
+      "enter": "zoom",
+      "say": "നല്ലതാണോ, risk ആണോ? നമ്മുടെ India-ക്കും ഇത് വേണോ? Comment ചെയ്യൂ. AI Nuggets-ന് follow ചെയ്യൂ."
     }
-  ]
+  ],
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v3",
+    "voice": "EXAVITQu4vr4xnSDxMaL",
+    "speed": 1.15,
+    "tempo": 1.25
+  }
 }

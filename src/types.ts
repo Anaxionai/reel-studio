@@ -14,7 +14,7 @@ export type Tone = "lime" | "red" | "blue" | "white";
 export type Look = "light" | "dark";
 
 /** Per-reel voice override. Anything left out comes from reel.config.json. */
-export type VoiceSpec = { provider?: string; voice?: string; model?: string; speed?: number };
+export type VoiceSpec = { provider?: string; voice?: string; model?: string; speed?: number; /** Speed the finished audio up (1.25 = 25% faster) without re-voicing. */ tempo?: number };
 
 /**
  * TIME RULE: every `at` is in seconds from the start of its scene, EXCEPT in a scene that has
