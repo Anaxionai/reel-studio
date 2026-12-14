@@ -1,0 +1,316 @@
+{
+  "id": "openai-stake",
+  "captions": false,
+  "scenes": [
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 5.5,
+      "kicker": "Someone is ready to buy a slice of",
+      "keyword": "OPENAI",
+      "sfx": [
+        {
+          "at": 0.1,
+          "name": "whoosh"
+        },
+        {
+          "at": 2.9,
+          "name": "impact-bass-1",
+          "volume": 0.6
+        }
+      ],
+      "parts": [
+        {
+          "part": "count",
+          "to": 5,
+          "suffix": "%",
+          "label": "of the company",
+          "at": 0.3
+        },
+        {
+          "part": "count",
+          "to": 42,
+          "prefix": "$",
+          "suffix": "B",
+          "label": "the price",
+          "tone": "white",
+          "at": 2.9
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 4.5,
+      "kicker": "But the buyer is",
+      "keyword": "NOT WHO YOU THINK",
+      "tone": "red",
+      "parts": [
+        {
+          "part": "names",
+          "items": [
+            {
+              "text": "Microsoft",
+              "strike": true,
+              "at": 0.6
+            },
+            {
+              "text": "Elon Musk",
+              "strike": true,
+              "at": 1.7
+            },
+            {
+              "text": "Any company",
+              "strike": true,
+              "at": 2.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 8,
+      "kicker": "The reason is",
+      "keyword": "AGI",
+      "tail": "AI that does most human jobs",
+      "parts": [
+        {
+          "part": "mascot",
+          "size": 260,
+          "mood": "thinking",
+          "at": 0.8
+        },
+        {
+          "part": "pill",
+          "text": "Experts: very close",
+          "tone": "blue",
+          "at": 3.4
+        },
+        {
+          "part": "text",
+          "text": "Whoever holds it runs the next era.",
+          "at": 5.4
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 7,
+      "kicker": "How it started",
+      "keyword": "JUNE. JULY.",
+      "tone": "white",
+      "parts": [
+        {
+          "part": "names",
+          "items": [
+            {
+              "text": "June: a leader wants a stake",
+              "at": 0.5
+            },
+            {
+              "text": "July: OpenAI makes the offer",
+              "at": 3.0
+            }
+          ]
+        },
+        {
+          "part": "row",
+          "at": 4.8,
+          "parts": [
+            {
+              "part": "count",
+              "to": 5,
+              "suffix": "%",
+              "at": 4.8,
+              "label": "stake",
+              "size": 150
+            },
+            {
+              "part": "count",
+              "to": 42,
+              "prefix": "$",
+              "suffix": "B",
+              "tone": "white",
+              "at": 5.6,
+              "label": "value",
+              "size": 150
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "duration": 4.5,
+      "kicker": "But here is",
+      "keyword": "THE TWIST",
+      "tone": "red",
+      "sfx": [
+        {
+          "at": 0.0,
+          "name": "whoosh-cinematic",
+          "volume": 0.4
+        }
+      ],
+      "parts": [
+        {
+          "part": "mascot",
+          "size": 240,
+          "mood": "surprised",
+          "at": 0.3
+        },
+        {
+          "part": "text",
+          "text": "Governments don't usually take shares in private companies.",
+          "at": 1.6
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 5.5,
+      "kicker": "It doesn't stop at OpenAI",
+      "keyword": "ALL OF THEM",
+      "parts": [
+        {
+          "part": "names",
+          "items": [
+            {
+              "text": "OpenAI",
+              "tag": "5%",
+              "at": 0.4
+            },
+            {
+              "text": "Google",
+              "tag": "5%",
+              "at": 1.7
+            },
+            {
+              "text": "Meta",
+              "tag": "5%",
+              "at": 2.5
+            },
+            {
+              "text": "Anthropic",
+              "tag": "5%",
+              "at": 3.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "duration": 7.5,
+      "sfx": [
+        {
+          "at": 5.4,
+          "name": "impact-bass-1",
+          "volume": 0.7
+        }
+      ],
+      "parts": [
+        {
+          "part": "ledger",
+          "title": "Shareholder list",
+          "rows": [
+            "OpenAI",
+            "Google",
+            "Meta",
+            "Anthropic"
+          ],
+          "reveal": {
+            "at": 5.4,
+            "cell": "USA · 5%",
+            "text": "UNITED STATES OF AMERICA"
+          },
+          "at": 0.2
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 7,
+      "kicker": "Where the profit goes",
+      "keyword": "WHO GETS PAID?",
+      "tone": "white",
+      "parts": [
+        {
+          "part": "names",
+          "items": [
+            {
+              "text": "A few billionaires",
+              "strike": true,
+              "at": 0.6
+            },
+            {
+              "text": "A nation's treasury",
+              "tag": "+",
+              "at": 4.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 3.5,
+      "kicker": "For now it is",
+      "keyword": "ONLY TALKS",
+      "tone": "white",
+      "tail": "Not final",
+      "parts": [
+        {
+          "part": "pill",
+          "text": "Status: proposal",
+          "tone": "blue",
+          "at": 0.6
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "duration": 5.5,
+      "kicker": "If it happens, the biggest AI company is",
+      "keyword": "A COUNTRY",
+      "sfx": [
+        {
+          "at": 1.0,
+          "name": "pop",
+          "volume": 0.5
+        }
+      ],
+      "parts": [
+        {
+          "part": "mascot",
+          "size": 260,
+          "mood": "surprised",
+          "at": 1.4
+        },
+        {
+          "part": "pill",
+          "text": "Not a company. A nation.",
+          "tone": "blue",
+          "at": 2.4
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "mascotMood": "thinking",
+      "duration": 5,
+      "text": "Good or *risky*?",
+      "sub": "Should India do this too? Comment."
+    }
+  ]
+}

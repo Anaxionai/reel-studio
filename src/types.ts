@@ -28,6 +28,8 @@ type SceneCommon = {
   /** Cut from the reel's talk track: start and end in track seconds. */
   from?: number;
   to?: number;
+  /** Sound effects: `name` is a file in public/sfx without ".mp3". House rule: at most 5 in a reel. */
+  sfx?: { at: number; name: string; volume?: number }[];
 };
 
 /** Small kicker line plus one big keyword, top left. */
@@ -42,6 +44,7 @@ export type TextSceneSpec = SceneCommon & {
   sub?: string;
   /** Show the animated AX Tutor icon; it "talks" in time with the voiceover. */
   mascot?: boolean;
+  mascotMood?: MascotMood;
 };
 
 export type ClipSceneSpec = SceneCommon & {
@@ -82,6 +85,7 @@ export type PresenterSceneSpec = SceneCommon & {
   volume?: number;
 };
 
+export type MascotMood = "talk" | "surprised" | "thinking";
 type PartCommon = { /** When the part appears. Default: staggered in order. */ at?: number };
 /** Building blocks of an insert, stacked top to bottom. */
 export type Part = PartCommon &
@@ -94,7 +98,13 @@ export type Part = PartCommon &
     | { part: "slider"; labels: string[]; steps: { at: number; to: number }[]; cursor?: boolean }
     | { part: "window"; title: string; tag?: string; parts: Part[] }
     | { part: "row"; parts: Part[] }
-    | { part: "mascot"; size?: number }
+    | { part: "mascot"; size?: number; mood?: MascotMood }
+    /** A big number that counts up, for example 5% or $42 BILLION. */
+    | { part: "count"; to: number; from?: number; prefix?: string; suffix?: string; decimals?: number; label?: string; tone?: Tone; /** Font size in px. Default fits the text. */ size?: number }
+    /** Name chips that drop in one after another. `strike` crosses a name out; `tag` is a small value on the right. */
+    | { part: "names"; items: { text: string; at?: number; strike?: boolean; tag?: string }[] }
+    /** A shareholder-style list. Every row shows "? ? ?" until `reveal.at`, then all cut to `reveal.cell` and `reveal.text` lands below. */
+    | { part: "ledger"; title: string; columns?: [string, string]; rows: string[]; reveal: { at: number; cell: string; text: string } }
   );
 
 /** A motion-graphic cutaway in one of the two house styles. */

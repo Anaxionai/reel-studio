@@ -37,7 +37,7 @@ export const TextScene: React.FC<Props> = ({ scene, theme, frames, isLast }) => 
         transform: `translateY(${-exit * 40}px) scale(${pop})`,
       }}
     >
-      {scene.mascot ? <div style={{ marginBottom: 56 }}><Mascot size={300} words={scene.words} /></div> : null}
+      {scene.mascot ? <div style={{ marginBottom: 56 }}><Mascot size={300} words={scene.words} mood={scene.mascotMood} /></div> : null}
       {scene.type === "cta" ? (
         <div style={{ width: 120, height: 10, borderRadius: 5, background: theme.accent, marginBottom: 48, transform: `scaleX(${progress(frame, 0, ENTER)})`, transformOrigin: "left" }} />
       ) : null}

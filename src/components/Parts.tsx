@@ -1,7 +1,7 @@
 import React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import { FONT, LOOKS, MONO, TONE, toneColour } from "../looks";
-import { ENTER, easeInOut, progress } from "../motion";
+import { Easing, interpolate, useCurrentFrame } from "remotion";
+import { FONT, KEYWORD_FONT, LOOKS, MONO, TONE, toneColour } from "../looks";
+import { ENTER, easeIn, easeInOut, progress } from "../motion";
 import type { Look, Part, Word } from "../types";
 import { Cursor } from "./Cursor";
 import { toFrame } from "./Keyword";
@@ -136,6 +136,83 @@ const Window: React.FC<{ part: Extract<Part, { part: "window" }>; ctx: Ctx }> = 
   );
 };
 
+// Overshoot for things that drop or pop into place (exaggeration is fine in a promo, not in product UI).
+const back = Easing.out(Easing.back(1.7));
+
+/** A big number that counts up fast, eases to its value, then settles with one small pulse. */
+const Count: React.FC<{ part: Extract<Part, { part: "count" }>; ctx: Ctx }> = ({ part, ctx }) => {
+  const frame = useCurrentFrame();
+  const pal = LOOKS[ctx.look];
+  const start = toFrame(part.at ?? 0);
+  const RUN = 22;
+  const p = progress(frame, start, RUN);
+  const value = (part.from ?? 0) + (part.to - (part.from ?? 0)) * p;
+  const settle = Math.sin(progress(frame, start + RUN - 2, 10, easeInOut) * Math.PI) * 0.08;
+  const text = `${part.prefix ?? ""}${value.toFixed(part.decimals ?? 0)}${part.suffix ?? ""}`;
+  const size = part.size ?? (text.length <= 4 ? 300 : text.length <= 8 ? 190 : 140);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+      <div style={{ fontFamily: KEYWORD_FONT, fontWeight: 800, fontSize: size, lineHeight: 1, letterSpacing: -size * 0.05, color: toneColour(part.tone ?? "lime", ctx.look), transform: `scale(${1 + settle})`, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{text}</div>
+      {part.label ? <div style={{ fontSize: 44, fontWeight: 700, color: pal.muted }}>{part.label}</div> : null}
+    </div>
+  );
+};
+
+/** Name chips that drop in one by one. A struck name gets a red line drawn through it and dims. */
+const Names: React.FC<{ part: Extract<Part, { part: "names" }>; ctx: Ctx }> = ({ part, ctx }) => {
+  const frame = useCurrentFrame();
+  const pal = LOOKS[ctx.look];
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 22, width: "100%" }}>
+      {part.items.map((it, i) => {
+        const at = toFrame(it.at ?? (part.at ?? 0) + i * 0.5);
+        const drop = progress(frame, at, 12, back);
+        const struck = it.strike ? progress(frame, at + 12, 8, easeInOut) : 0;
+        return (
+          <div key={i} style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "26px 36px", borderRadius: 26, background: pal.card, border: `2px solid ${pal.cardBorder}`, boxShadow: pal.cardShadow, opacity: Math.min(1, progress(frame, at, 5) * (1 - struck * 0.5)), transform: `translateY(${(1 - drop) * -60}px) scale(${0.92 + drop * 0.08})` }}>
+            <span style={{ fontSize: 58, fontWeight: 800, letterSpacing: -1.5, color: pal.ink }}>{it.text}</span>
+            {it.tag ? <span style={{ fontFamily: KEYWORD_FONT, fontSize: 56, fontWeight: 800, color: "#1EB9FE" }}>{it.tag}</span> : null}
+            {it.strike ? <div style={{ position: "absolute", left: 28, top: "50%", height: 8, marginTop: -4, borderRadius: 4, background: TONE.red, width: `calc(${struck * 100}% - ${struck * 56}px)` }} /> : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+/** A shareholder list: rows arrive one by one with an unknown holder, then every cell cuts to the same name. */
+const Ledger: React.FC<{ part: Extract<Part, { part: "ledger" }>; ctx: Ctx }> = ({ part, ctx }) => {
+  const frame = useCurrentFrame();
+  const pal = LOOKS[ctx.look];
+  const start = toFrame(part.at ?? 0);
+  const revealAt = toFrame(part.reveal.at);
+  const shown = frame >= revealAt;
+  const flash = shown ? 1 - progress(frame, revealAt, 12, easeIn) : 0;
+  const accent = toneColour("lime", ctx.look);
+  return (
+    <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
+      <div style={{ width: "100%", background: pal.card, borderRadius: 30, padding: 30, border: `2px solid ${pal.cardBorder}`, boxShadow: pal.cardShadow }}>
+        <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1, color: pal.ink }}>{part.title}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: MONO, fontSize: 24, color: pal.muted, padding: "14px 18px 4px" }}>
+          <span>{part.columns?.[0] ?? "company"}</span><span>{part.columns?.[1] ?? "shareholder"}</span>
+        </div>
+        {part.rows.map((r, i) => {
+          const p = progress(frame, start + 6 + i * 7, 10);
+          return (
+            <div key={r} style={{ position: "relative", overflow: "hidden", display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 44, fontWeight: 800, color: pal.ink, background: pal.rowTints[i % pal.rowTints.length], borderRadius: 14, padding: "18px 20px", marginTop: 12, opacity: p, transform: `translateX(${(1 - p) * -40}px)` }}>
+              <span>{r}</span>
+              <span style={{ fontFamily: MONO, fontSize: 38, color: shown ? accent : pal.muted, opacity: shown ? 1 : 0.5 + 0.5 * Math.sin(frame / 5 + i) ** 2 }}>{shown ? part.reveal.cell : "? ? ?"}</span>
+              <div style={{ position: "absolute", inset: 0, background: accent, opacity: flash * 0.55 }} />
+            </div>
+          );
+        })}
+      </div>
+      {/* House rule: the payoff word cuts on in one frame. */}
+      <div style={{ fontFamily: KEYWORD_FONT, fontSize: 84, fontWeight: 800, letterSpacing: -4, lineHeight: 1, textAlign: "center", color: accent, visibility: shown ? "visible" : "hidden", transform: `scale(${1 + flash * 0.06})` }}>{part.reveal.text}</div>
+    </div>
+  );
+};
+
 const PartView: React.FC<{ part: Part; ctx: Ctx }> = ({ part, ctx }) => {
   const pal = LOOKS[ctx.look];
   switch (part.part) {
@@ -146,8 +223,11 @@ const PartView: React.FC<{ part: Part; ctx: Ctx }> = ({ part, ctx }) => {
     case "list": return <List part={part} ctx={ctx} />;
     case "slider": return <Slider part={part} ctx={ctx} />;
     case "window": return <Window part={part} ctx={ctx} />;
-    case "row": return <div style={{ display: "flex", gap: 28, width: "100%", alignItems: "flex-start" }}><PartList parts={part.parts} ctx={ctx} /></div>;
-    case "mascot": return <Mascot size={part.size ?? 340} words={ctx.words} dark={ctx.look === "dark"} />;
+    case "row": return <div style={{ display: "flex", gap: 28, width: "100%", alignItems: "flex-start", justifyContent: "center" }}><PartList parts={part.parts} ctx={ctx} /></div>;
+    case "mascot": return <Mascot size={part.size ?? 340} words={ctx.words} dark={ctx.look === "dark"} mood={part.mood} />;
+    case "count": return <Count part={part} ctx={ctx} />;
+    case "names": return <Names part={part} ctx={ctx} />;
+    case "ledger": return <Ledger part={part} ctx={ctx} />;
   }
 };
 
@@ -160,7 +240,7 @@ export const PartList: React.FC<{ parts: Part[]; ctx: Ctx }> = ({ parts, ctx }) 
         const p = progress(frame, toFrame(part.at ?? i * PART_STAGGER), ENTER);
         const grow = part.part === "table" ? { flex: 1, minWidth: 0 } : {};
         return (
-          <div key={i} style={{ display: "flex", justifyContent: "center", width: part.part === "table" || part.part === "pill" || part.part === "mascot" ? undefined : "100%", opacity: p, transform: `translateY(${(1 - p) * 34}px) scale(${0.97 + p * 0.03})`, fontFamily: FONT, ...grow }}>
+          <div key={i} style={{ display: "flex", justifyContent: "center", width: part.part === "table" || part.part === "pill" || part.part === "mascot" || part.part === "count" ? undefined : "100%", opacity: p, transform: `translateY(${(1 - p) * 34}px) scale(${0.97 + p * 0.03})`, fontFamily: FONT, ...grow }}>
             <PartView part={part} ctx={ctx} />
           </div>
         );

@@ -60,6 +60,11 @@ export const Reel: React.FC<ReelProps> = (props) => {
                   <Audio src={staticFile(scene.audio)} />
                 </Sequence>
               ) : null}
+              {(scene.sfx ?? []).map((fx, k) => (
+                <Sequence key={`fx${k}`} from={Math.round(fx.at * FPS)} layout="none">
+                  <Audio src={staticFile(`sfx/${fx.name}.mp3`)} volume={fx.volume ?? 0.5} />
+                </Sequence>
+              ))}
               {scene.trackAudio ? <Audio src={staticFile(scene.trackAudio.src)} startFrom={Math.round(scene.trackAudio.startFrom * FPS)} /> : null}
               {hasCaptions ? <Captions words={scene.words} lines={scene.lines} mode={captions} on={surface(scene)} theme={theme} /> : null}
             </Series.Sequence>

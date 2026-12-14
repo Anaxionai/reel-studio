@@ -26,7 +26,9 @@ Two kinds of reel, both in the house style (`docs/STYLE.md`):
 Scene types:
 - `presenter`: `overlays` (kicker + keyword + optional `tail`, tone lime / red / white; the keyword cuts on in one frame), `zooms` (punch in and out), `chips` (CTA chips, `click` adds the cursor).
 - `insert`: `look` `light` (concepts, problems) or `dark` (product, code), optional `kicker` + `keyword`, then
-  `parts`: `pill`, `text`, `table`, `code`, `list`, `slider`, `window`, `row`, `mascot`.
+  `parts`: `pill`, `text`, `table`, `code`, `list`, `slider`, `window`, `row`, `mascot` (`mood`),
+  `count` (number that counts up), `names` (chips that drop in, optional strike-through), `ledger` (list with one reveal).
+- Any scene: `sfx` plays files from `public/sfx` (at most 5 in a reel).
 - `clip`: a video in a `phone` / `browser` frame or `none` (full screen); `zoom`, `focus`, `zoomAt`;
   `tilt` + `glow` for the tilted-on-white portal look.
 - `hook`, `text`, `cta`: headline scenes (`*word*` = accent colour). `endcard`: brand close, text from `brand` in `reel.config.json`.
