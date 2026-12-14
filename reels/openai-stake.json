@@ -88,16 +88,16 @@
           "part": "pill",
           "text": "Experts: very close",
           "tone": "blue",
-          "at": 4.81
+          "at": 1.61
         },
         {
           "part": "text",
           "text": "Whoever holds it runs the next era.",
-          "at": 7.5
+          "at": 4.3
         }
       ],
       "bg": "live",
-      "say": "കാരണം… AGI, അതായത് മനുഷ്യൻ ചെയ്യുന്ന മിക്ക ജോലിയും ചെയ്യുന്ന AI, വളരെ അടുത്താണ് എന്നാണ് experts പറയുന്നത്. അത് ആരുടെ കയ്യിൽ ആണോ, അവർ ആണ് next era ഭരിക്കുന്നത്."
+      "say": "കാരണം… AGI വളരെ അടുത്താണ് എന്നാണ് experts പറയുന്നത്. അത് ആരുടെ കയ്യിൽ ആണോ, അവർ ആണ് next era ഭരിക്കുന്നത്."
     },
     {
       "type": "insert",
@@ -115,7 +115,7 @@
             },
             {
               "text": "July: OpenAI makes the offer",
-              "at": 3.91
+              "at": 4.28
             }
           ]
         },
@@ -124,86 +124,57 @@
           "source": "Financial Times",
           "date": "2 Jul 2026",
           "text": "OpenAI proposes a 5% stake for the US government",
-          "at": 6.22
+          "at": 6.47
         }
       ],
       "bg": "live",
-      "say": "June-ൽ ഒരു leader പറഞ്ഞു: Big AI companies-ൽ എനിക്ക് ഒരു stake വേണം. July-ൽ OpenAI തന്നെ offer വെച്ചു. അഞ്ച് ശതമാനം. നാൽപ്പത്തിരണ്ട് ബില്യൺ."
-    },
-    {
-      "type": "insert",
-      "look": "light",
-      "kicker": "But here is",
-      "keyword": "THE TWIST",
-      "tone": "red",
-      "sfx": [
-        {
-          "at": 0.0,
-          "name": "whoosh-cinematic",
-          "volume": 0.4
-        }
-      ],
-      "parts": [
-        {
-          "part": "mascot",
-          "size": 240,
-          "mood": "surprised",
-          "at": 0.3
-        },
-        {
-          "part": "text",
-          "text": "Governments don't usually take shares in private companies.",
-          "at": 2.18
-        }
-      ],
-      "bg": "live",
-      "enter": "zoom",
-      "say": "പക്ഷേ ഇവിടെ ഒരു twist ഉണ്ട്. സാധാരണ ഒരു government private company-ൽ share എടുക്കാറില്ല."
+      "say": "June-ൽ ഒരു leader പറഞ്ഞു: Big AI companies-ൽ എനിക്ക് ഒരു stake വേണം. July-ൽ OpenAI തന്നെ offer വെച്ചു."
     },
     {
       "type": "buildup",
-      "say": "ഇത് OpenAI-ൽ മാത്രം നിൽക്കില്ല. Google. Meta. Anthropic. എല്ലാരും ഇതുപോലെ ചെയ്യണം എന്നാണ് proposal.",
+      "say": "ഇത് OpenAI-ൽ മാത്രം നിൽക്കില്ല. Google. Meta. Anthropic.",
       "look": "dark",
       "kicker": "It doesn't stop at OpenAI",
       "steps": [
         {
-          "at": 0.47,
+          "at": 0.48,
           "logo": "openai",
           "text": "OpenAI",
           "tag": "5%"
         },
         {
-          "at": 2.33,
+          "at": 2.04,
           "logo": "google",
           "text": "Google",
           "tag": "5%"
         },
         {
-          "at": 2.67,
+          "at": 3.04,
           "logo": "meta",
           "text": "Meta",
           "tag": "5%"
         },
         {
-          "at": 3.27,
+          "at": 3.5,
           "logo": "anthropic",
           "text": "Anthropic",
           "tag": "5%"
         }
       ],
       "finale": {
-        "at": 4.17,
+        "at": 4.1,
         "text": "ALL OF THEM",
         "tone": "lime"
       },
-      "exit": "zoom"
+      "exit": "zoom",
+      "duration": 4.9
     },
     {
       "type": "insert",
       "look": "light",
       "sfx": [
         {
-          "at": 6.09,
+          "at": 4.27,
           "name": "impact-bass-1",
           "volume": 0.35
         }
@@ -219,7 +190,7 @@
             "Anthropic"
           ],
           "reveal": {
-            "at": 6.09,
+            "at": 4.27,
             "cell": "USA · 5%",
             "text": "UNITED STATES OF AMERICA",
             "stamp": "USA"
@@ -236,11 +207,11 @@
       "bg": "live",
       "punch": [
         {
-          "at": 6.09,
+          "at": 4.27,
           "scale": 1.12
         }
       ],
-      "say": "Companies private ആയിരിക്കും. പക്ഷേ എല്ലാത്തിന്റെയും shareholder list-ൽ… ഒരു same പേര്. ആ പേര്… United States of America."
+      "say": "പക്ഷേ എല്ലാത്തിന്റെയും shareholder list-ൽ… ഒരു same പേര്. ആ പേര്… United States of America."
     },
     {
       "type": "insert",
@@ -338,7 +309,7 @@
       "text": "Good or *risky*?",
       "sub": "Should India do this too? Comment.",
       "enter": "zoom",
-      "say": "നല്ലതാണോ, risk ആണോ? നമ്മുടെ India-ക്കും ഇത് വേണോ? Comment ചെയ്യൂ. AI Nuggets-ന് follow ചെയ്യൂ."
+      "say": "നല്ലതാണോ, risk ആണോ? നമ്മുടെ India-ക്കും ഇത് വേണോ? Comment ചെയ്യൂ."
     }
   ],
   "voice": {

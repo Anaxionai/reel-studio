@@ -100,7 +100,9 @@ for (const [i, raw] of spec.scenes.entries()) {
 
   if (scene.say && tts && !onTrack) {
     const hash = createHash("sha1").update(JSON.stringify([tts.provider.name, tts.settings, scene.say])).digest("hex").slice(0, 10);
-    audio = `${genRel}/s${n}-${hash}.${tts.provider.ext}`;
+    // Named by content only, so moving or removing a scene never re-voices a line. Older files carried the scene number.
+    const cached = readdirSync(path.join(PUBLIC, genRel)).find((f) => f.endsWith(`-${hash}.${tts.provider.ext}`));
+    audio = `${genRel}/${cached ?? `v-${hash}.${tts.provider.ext}`}`;
     const audioAbs = path.join(PUBLIC, audio);
     const wordsFile = `${audioAbs}.words.json`;
     if (!existsSync(audioAbs)) {
