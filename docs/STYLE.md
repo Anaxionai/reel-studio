@@ -67,3 +67,44 @@ Not built: the glossy 3D objects of the light style (laptop, database cylinders,
 bar and OS context menu, the GitHub-style repo screen. Automatic Malayalam captions are untested.
 
 The original reels are in `reference/` (not in git) for frame-by-frame comparison.
+
+## House rules taken from the Anaxion video pipeline (added 14 Dec 2026)
+
+The values in `src/looks.ts` and the title block now follow the house pipeline package
+(`anaxion-motion/src/brand.ts` and the `anaxion-reel-mg` skill's `reel-style.md`):
+
+- **Colours**: brand blue `#1B44E0`, cyan `#1EB9FE`, ink `#0A0A0A`, paper `#FAFAF8`, paper ink `#111214`.
+  Caption palette: lime `#D8FC0C` (default, positive), red `#E40000` (negative), white (secondary). Focus glow amber `#FCCC6C`.
+- **Title block** (reads as a Z): small lead line, word by word, 4-frame fade per word; the keyword in
+  Inter Tight 800 at -0.055em **cuts on in one frame** (no spring, no fade); optional small `tail` line, right-aligned.
+- **Watermark**: 270 px wide, top right, solid white on footage and dark scenes, solid dark on light ones.
+  The cyan "AI" is for the end card only.
+- **Cutaways** hard-cut in and out and never sit still: a slow linear push-in for the whole shot.
+  This is the one linear move allowed.
+- **End card**: 1.5 s at most. Put the call to action inside the last spoken line, not on a separate long card.
+- **Copy** (from the pipeline's marketing rules): no job or placement guarantees, no salary figures,
+  no statistics without a source link, no invented urgency, no named students or employers.
+
+Not carried over yet: the site font Archivo for UI text (still Plus Jakarta Sans), the serif concept title,
+the HUD network, 3D concept cards, sound effects, and delivery as a DaVinci Resolve project.
+
+## All eleven published reels (downloaded to `reference/`, 18 Nov to 11 Dec 2026)
+
+| Date | Id | Length | What it shows |
+|---|---|---|---|
+| 18 Nov | Df4ayZ9Jhi2 | 29.8 s | Red and blue lit footage, yellow centred keywords, cyan HUD network ("AX ENGINE"), light contact end card |
+| 22 Nov | DgC2rS_K0FY | 48.1 s | Warm office, yellow condensed keywords, illustrated cards (human interview, AI screening) |
+| 24 Nov | DgH3aFnpD5_ | 60.1 s | Dark studio, illustrated cards on white, small English caption lines |
+| 26 Nov | DgNBCOpJlsn | 33.7 s | Green shirt, tech-illustration cards, HUD frame drawn over the speaker |
+| 29 Nov | DgUr2OEy4o6 | 39.7 s | Brown shirt, Malayalam caption lines with yellow key words, one small card |
+| 1 Dec | DgZsmHHSbfG | 43.0 s | 3D ChatGPT icon over screens, illustrated cards on white |
+| 3 Dec | DgfjM2-p0f- | 30.8 s | Mostly speaker, a short run of cards (AI evaluation, transcription) |
+| 5 Dec | DgkmsFoJnJv | 62.7 s | Second presenter, lime keyword, full-frame code editor and terminal cutaways |
+| 7 Dec | DgpYZjDpOTS | 59.5 s | Lime keywords, full-frame pastel and product cutaways |
+| 9 Dec | Dgujyq5qM6e | 51.7 s | Same system, serif title, tilted screens |
+| 11 Dec | Dgz03WPqt6A | 36.3 s | Same system |
+
+Two phases are visible. Until 3 Dec: **yellow** condensed keywords, cutaways as a rounded **card** floating over the
+blurred speaker, flat illustrations, and a light grey contact end card (wordmark, "Contact Us" chip, phone number) on
+almost every reel. From 5 Dec: **lime** keywords in the Z block, **full-frame** cutaways (code, product screens, pastel UI).
+reel-studio builds the later system. The card cutaway and the light contact end card are not built.

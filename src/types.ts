@@ -31,7 +31,7 @@ type SceneCommon = {
 };
 
 /** Small kicker line plus one big keyword, top left. */
-export type Overlay = { at: number; for?: number; kicker?: string; keyword: string; tone?: Tone };
+export type Overlay = { at: number; for?: number; kicker?: string; keyword: string; /** Small line under the keyword, right-aligned. */ tail?: string; tone?: Tone };
 /** Tappable-looking call-to-action chip over the presenter. `click` shows the cursor pressing it. */
 export type Chip = { at: number; label: string; kind?: "check" | "button" | "chip"; click?: boolean };
 
@@ -103,6 +103,7 @@ export type InsertSceneSpec = SceneCommon & {
   look: Look;
   kicker?: string;
   keyword?: string;
+  tail?: string;
   tone?: Tone;
   parts: Part[];
 };

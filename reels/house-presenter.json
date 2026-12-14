@@ -4,7 +4,7 @@
   "captions": "plain",
   "subtitles": [
     { "start": 0.4, "end": 3.0, "text": "ഒരു simple SQL question ചോദിക്കട്ടെ?" },
-    { "start": 3.2, "end": 6.0, "text": "80% freshers ഇത് തെറ്റിക്കും." },
+    { "start": 3.2, "end": 6.0, "text": "മിക്ക freshers-ഉം ഇത് തെറ്റിക്കും." },
     { "start": 6.2, "end": 9.5, "text": "LEFT JOIN എല്ലാ customers-നെയും കാണിക്കും." },
     { "start": 9.7, "end": 12.8, "text": "പക്ഷേ WHERE clause right table-ൽ ആണെങ്കിൽ?" },
     { "start": 13.0, "end": 16.0, "text": "അത് INNER JOIN ആയി മാറും." },
@@ -20,7 +20,7 @@
       "to": 6,
       "overlays": [
         { "at": 0.4, "kicker": "ഒരു simple", "keyword": "SQL QUESTION", "tone": "lime" },
-        { "at": 3.2, "kicker": "freshers-ൽ", "keyword": "80%", "tone": "red" }
+        { "at": 3.2, "kicker": "മിക്ക freshers-ഉം", "keyword": "GET IT WRONG", "tail": "ഇവിടെയാണ്", "tone": "red" }
       ],
       "zooms": [{ "at": 3.2, "scale": 1.18 }]
     },
@@ -92,6 +92,6 @@
         { "at": 27.7, "label": "Link in bio", "kind": "chip" }
       ]
     },
-    { "type": "endcard", "duration": 2.6 }
+    { "type": "endcard", "duration": 1.5 }
   ]
 }
