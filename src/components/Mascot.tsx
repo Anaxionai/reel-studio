@@ -4,9 +4,9 @@ import { BRAND_BLUE } from "../looks";
 import { FPS, type Word } from "../types";
 
 /**
- * PLACEHOLDER for the AX Tutor character: a rounded "code" face (< > eyes, a mouth).
+ * The AX Tutor character: a rounded "code" face (< > eyes, a mouth). Chosen design, 14 Dec 2026.
  * It floats, blinks, and opens its mouth on each spoken word, so a faceless video has a speaker.
- * To use the real AX Tutor artwork, replace the <svg> body; keep the props and the three
+ * To change the artwork, replace the <svg> body; keep the props and the three
  * animated values (bob, blink, open) so every scene that uses it keeps working.
  */
 export const Mascot: React.FC<{ size?: number; words?: Word[]; dark?: boolean }> = ({ size = 360, words = [], dark = true }) => {

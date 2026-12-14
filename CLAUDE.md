@@ -52,7 +52,7 @@ Scene types:
 - **New scene type**: add its spec to the `SceneSpec` union in `src/types.ts`, one component in `src/components/`,
   one case in `SceneView` in `src/Reel.tsx`. If it needs data worked out before rendering, do that in `scripts/make.ts`.
 - **New insert part**: add its shape to `Part` in `src/types.ts`, a component and a case in `src/components/Parts.tsx`.
-- **Colours and fonts** live in `src/looks.ts` only. The AX Tutor icon is `src/components/Mascot.tsx` (placeholder art).
+- **Colours and fonts** live in `src/looks.ts` only. The AX Tutor icon is `src/components/Mascot.tsx` (the code face, chosen 14 Dec 2026).
 - **Motion**: durations and easings live in `src/motion.ts`. Use them; do not invent per-scene timings.
   Entrances ease out over 14 frames, exits ease in over 8, staggers are 2 frames. No linear moves,
   except the slow push-in on insert scenes. The keyword never animates in: it cuts on.
