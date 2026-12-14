@@ -1,0 +1,86 @@
+{
+  "id": "college-proof",
+  "captions": "words",
+  "scenes": [
+    {
+      "type": "hook",
+      "mascot": true,
+      "text": "Degree done. *Zero* calls.",
+      "say": "Final year in Kerala? Here is what college never told you."
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "A degree is not",
+      "keyword": "PROOF",
+      "tone": "red",
+      "say": "A degree says you studied. It does not show you can build on your own.",
+      "parts": [
+        { "part": "pill", "text": "Your resume", "tone": "blue" },
+        {
+          "part": "list",
+          "title": "What it proves",
+          "rows": [["Degree", "you studied"], ["Courses", "you watched"]],
+          "states": [{ "at": 2.6, "rows": [["Degree", "you studied"], ["Courses", "you watched"], ["Your own build", "missing"]] }],
+          "at": 1.0
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "At Anaxion every phase ends at a",
+      "keyword": "GATE",
+      "say": "At Anaxion, every phase ends at a gate. You build a real project, and a real person signs it off.",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Gate 3",
+          "tag": "BUILD REVIEW",
+          "parts": [
+            {
+              "part": "list",
+              "title": "Checklist",
+              "rows": [["Project built", "done"], ["AI walkthrough", "running"], ["Human sign-off", "waiting"]],
+              "states": [
+                { "at": 2.6, "rows": [["Project built", "done"], ["AI walkthrough", "passed"], ["Human sign-off", "waiting"]] },
+                { "at": 4.6, "rows": [["Project built", "done"], ["AI walkthrough", "passed"], ["Human sign-off", "signed"]] }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Then you face a voice",
+      "keyword": "AI INTERVIEWER",
+      "say": "Then a voice AI interviewer drills you, until interviews stop freezing you.",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Interview drill",
+          "tag": "ROUND 2",
+          "parts": [
+            { "part": "text", "text": "Walk me through the project you built." },
+            { "part": "list", "title": "Feedback", "rows": [["Explained the design", "clear"]], "states": [{ "at": 2.2, "rows": [["Explained the design", "clear"], ["Defended a trade-off", "retry"]] }] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "No job *guarantee*. Real proof.",
+      "say": "We do not guarantee jobs. Nobody honestly can. The goal is work you can defend."
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "text": "Full-time. In person. *Kochi*.",
+      "sub": "Waitlist link in bio",
+      "say": "Full time, in person, in Kochi. Waitlist link in bio."
+    },
+    { "type": "endcard", "duration": 1.5 }
+  ]
+}
