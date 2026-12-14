@@ -28,7 +28,10 @@ Scene types:
 - `insert`: `look` `light` (concepts, problems) or `dark` (product, code), optional `kicker` + `keyword`, then
   `parts`: `pill`, `text`, `table`, `code`, `list`, `slider`, `window`, `row`, `mascot` (`mood`),
   `count` (number that counts up), `names` (chips that drop in, optional strike-through), `ledger` (list with one reveal).
-- Any scene: `sfx` plays files from `public/sfx` (at most 5 in a reel).
+  Also `pie` (slice lights up and pulls out) and `flow` (coins change course from one box to another). `bg: "live"` adds a moving grid.
+- `slam`: full-screen kinetic words, one `beats` entry per spoken beat.
+- Any scene: `sfx` plays files from `public/sfx` (at most 5 in a reel); `enter` / `exit` (`zoom`, `whip`) and `punch` are camera moves.
+  The house default is still a hard cut; use camera moves on the big beats only.
 - `clip`: a video in a `phone` / `browser` frame or `none` (full screen); `zoom`, `focus`, `zoomAt`;
   `tilt` + `glow` for the tilted-on-white portal look.
 - `hook`, `text`, `cta`: headline scenes (`*word*` = accent colour). `endcard`: brand close, text from `brand` in `reel.config.json`.

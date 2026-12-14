@@ -30,6 +30,11 @@ type SceneCommon = {
   to?: number;
   /** Sound effects: `name` is a file in public/sfx without ".mp3". House rule: at most 5 in a reel. */
   sfx?: { at: number; name: string; volume?: number }[];
+  /** Camera move as the scene starts or ends. Default is the house hard cut. */
+  enter?: "zoom" | "whip";
+  exit?: "zoom" | "whip";
+  /** Quick punch-ins on a beat: in over 4 frames, back out over 12. */
+  punch?: { at: number; scale?: number }[];
 };
 
 /** Small kicker line plus one big keyword, top left. */
@@ -104,7 +109,11 @@ export type Part = PartCommon &
     /** Name chips that drop in one after another. `strike` crosses a name out; `tag` is a small value on the right. */
     | { part: "names"; items: { text: string; at?: number; strike?: boolean; tag?: string }[] }
     /** A shareholder-style list. Every row shows "? ? ?" until `reveal.at`, then all cut to `reveal.cell` and `reveal.text` lands below. */
-    | { part: "ledger"; title: string; columns?: [string, string]; rows: string[]; reveal: { at: number; cell: string; text: string } }
+    | { part: "ledger"; title: string; columns?: [string, string]; rows: string[]; reveal: { at: number; cell: string; text: string; stamp?: string } }
+    /** A pie chart whose slice lights up and pulls out. */
+    | { part: "pie"; percent: number; label?: string }
+    /** Coins fall into the `from` box, then at `turn.at` they arc across into the `to` box instead. */
+    | { part: "flow"; from: string; to: string; turn: { at: number } }
   );
 
 /** A motion-graphic cutaway in one of the two house styles. */
@@ -115,13 +124,24 @@ export type InsertSceneSpec = SceneCommon & {
   keyword?: string;
   tail?: string;
   tone?: Tone;
+  /** "live" adds the moving grid, particles and light sweep. */
+  bg?: "plain" | "live";
   parts: Part[];
+};
+
+/** Full-screen kinetic words, one beat at a time. */
+export type SlamSceneSpec = SceneCommon & {
+  type: "slam";
+  look?: Look;
+  beats: { text: string; at: number; tone?: Tone }[];
+  /** "stack" keeps earlier beats on screen, dimmed. "swap" shows one at a time. */
+  mode?: "stack" | "swap";
 };
 
 /** Closing brand card: logo, tagline, phone. Text comes from `brand` in reel.config.json. */
 export type EndCardSceneSpec = SceneCommon & { type: "endcard" };
 
-export type SceneSpec = TextSceneSpec | ClipSceneSpec | PresenterSceneSpec | InsertSceneSpec | EndCardSceneSpec;
+export type SceneSpec = TextSceneSpec | ClipSceneSpec | PresenterSceneSpec | InsertSceneSpec | SlamSceneSpec | EndCardSceneSpec;
 
 export type ReelSpec = {
   id: string;

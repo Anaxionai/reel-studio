@@ -21,10 +21,9 @@
       ],
       "parts": [
         {
-          "part": "count",
-          "to": 5,
-          "suffix": "%",
-          "label": "of the company",
+          "part": "pie",
+          "percent": 5,
+          "label": "5%",
           "at": 0.3
         },
         {
@@ -34,37 +33,42 @@
           "suffix": "B",
           "label": "the price",
           "tone": "white",
+          "size": 230,
           "at": 2.9
+        }
+      ],
+      "bg": "live",
+      "enter": "zoom",
+      "exit": "whip",
+      "punch": [
+        {
+          "at": 2.9,
+          "scale": 1.08
         }
       ]
     },
     {
-      "type": "insert",
-      "look": "dark",
+      "type": "slam",
       "duration": 4.5,
-      "kicker": "But the buyer is",
-      "keyword": "NOT WHO YOU THINK",
-      "tone": "red",
-      "parts": [
+      "enter": "whip",
+      "beats": [
         {
-          "part": "names",
-          "items": [
-            {
-              "text": "Microsoft",
-              "strike": true,
-              "at": 0.6
-            },
-            {
-              "text": "Elon Musk",
-              "strike": true,
-              "at": 1.7
-            },
-            {
-              "text": "Any company",
-              "strike": true,
-              "at": 2.8
-            }
-          ]
+          "text": "NOT MICROSOFT.",
+          "at": 0.5
+        },
+        {
+          "text": "NOT ELON MUSK.",
+          "at": 1.6
+        },
+        {
+          "text": "NOT EVEN",
+          "at": 2.7,
+          "tone": "red"
+        },
+        {
+          "text": "A COMPANY.",
+          "at": 3.0,
+          "tone": "red"
         }
       ]
     },
@@ -93,7 +97,8 @@
           "text": "Whoever holds it runs the next era.",
           "at": 5.4
         }
-      ]
+      ],
+      "bg": "live"
     },
     {
       "type": "insert",
@@ -140,7 +145,8 @@
             }
           ]
         }
-      ]
+      ],
+      "bg": "live"
     },
     {
       "type": "insert",
@@ -168,7 +174,9 @@
           "text": "Governments don't usually take shares in private companies.",
           "at": 1.6
         }
-      ]
+      ],
+      "bg": "live",
+      "enter": "zoom"
     },
     {
       "type": "insert",
@@ -202,7 +210,9 @@
             }
           ]
         }
-      ]
+      ],
+      "bg": "live",
+      "exit": "zoom"
     },
     {
       "type": "insert",
@@ -228,9 +238,17 @@
           "reveal": {
             "at": 5.4,
             "cell": "USA · 5%",
-            "text": "UNITED STATES OF AMERICA"
+            "text": "UNITED STATES OF AMERICA",
+            "stamp": "USA"
           },
           "at": 0.2
+        }
+      ],
+      "bg": "live",
+      "punch": [
+        {
+          "at": 5.4,
+          "scale": 1.12
         }
       ]
     },
@@ -243,21 +261,17 @@
       "tone": "white",
       "parts": [
         {
-          "part": "names",
-          "items": [
-            {
-              "text": "A few billionaires",
-              "strike": true,
-              "at": 0.6
-            },
-            {
-              "text": "A nation's treasury",
-              "tag": "+",
-              "at": 4.0
-            }
-          ]
+          "part": "flow",
+          "from": "A few billionaires",
+          "to": "A nation's treasury",
+          "turn": {
+            "at": 3.8
+          },
+          "at": 0.4
         }
-      ]
+      ],
+      "bg": "live",
+      "exit": "whip"
     },
     {
       "type": "insert",
@@ -274,33 +288,44 @@
           "tone": "blue",
           "at": 0.6
         }
-      ]
+      ],
+      "bg": "live",
+      "enter": "whip"
     },
     {
-      "type": "insert",
-      "look": "dark",
+      "type": "slam",
       "duration": 5.5,
-      "kicker": "If it happens, the biggest AI company is",
-      "keyword": "A COUNTRY",
+      "mode": "stack",
       "sfx": [
         {
-          "at": 1.0,
-          "name": "pop",
-          "volume": 0.5
+          "at": 3.0,
+          "name": "impact-bass-1",
+          "volume": 0.7
         }
       ],
-      "parts": [
+      "punch": [
         {
-          "part": "mascot",
-          "size": 260,
-          "mood": "surprised",
-          "at": 1.4
+          "at": 3.0,
+          "scale": 1.1
+        }
+      ],
+      "beats": [
+        {
+          "text": "THE WORLD'S",
+          "at": 0.4
         },
         {
-          "part": "pill",
-          "text": "Not a company. A nation.",
-          "tone": "blue",
-          "at": 2.4
+          "text": "BIGGEST AI",
+          "at": 1.0
+        },
+        {
+          "text": "COMPANY =",
+          "at": 1.6
+        },
+        {
+          "text": "A COUNTRY.",
+          "at": 3.0,
+          "tone": "lime"
         }
       ]
     },
@@ -310,7 +335,8 @@
       "mascotMood": "thinking",
       "duration": 5,
       "text": "Good or *risky*?",
-      "sub": "Should India do this too? Comment."
+      "sub": "Should India do this too? Comment.",
+      "enter": "zoom"
     }
   ]
 }

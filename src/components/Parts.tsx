@@ -190,7 +190,7 @@ const Ledger: React.FC<{ part: Extract<Part, { part: "ledger" }>; ctx: Ctx }> = 
   const flash = shown ? 1 - progress(frame, revealAt, 12, easeIn) : 0;
   const accent = toneColour("lime", ctx.look);
   return (
-    <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
+    <div style={{ position: "relative", width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 34 }}>
       <div style={{ width: "100%", background: pal.card, borderRadius: 30, padding: 30, border: `2px solid ${pal.cardBorder}`, boxShadow: pal.cardShadow }}>
         <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1, color: pal.ink }}>{part.title}</div>
         <div style={{ display: "flex", justifyContent: "space-between", fontFamily: MONO, fontSize: 24, color: pal.muted, padding: "14px 18px 4px" }}>
@@ -207,8 +207,74 @@ const Ledger: React.FC<{ part: Extract<Part, { part: "ledger" }>; ctx: Ctx }> = 
           );
         })}
       </div>
+      {part.reveal.stamp && shown ? (
+        <div style={{ position: "absolute", right: 40, top: -26, padding: "8px 26px", border: `9px solid ${TONE.red}`, borderRadius: 16, color: TONE.red, fontFamily: KEYWORD_FONT, fontSize: 72, fontWeight: 800, letterSpacing: 2, background: ctx.look === "dark" ? "rgba(10,10,10,0.85)" : "rgba(255,255,255,0.9)", transform: `rotate(-11deg) scale(${2.4 - 1.4 * progress(frame, revealAt, 6)})`, opacity: progress(frame, revealAt, 3) }}>{part.reveal.stamp}</div>
+      ) : null}
       {/* House rule: the payoff word cuts on in one frame. */}
       <div style={{ fontFamily: KEYWORD_FONT, fontSize: 84, fontWeight: 800, letterSpacing: -4, lineHeight: 1, textAlign: "center", color: accent, visibility: shown ? "visible" : "hidden", transform: `scale(${1 + flash * 0.06})` }}>{part.reveal.text}</div>
+    </div>
+  );
+};
+
+/** A pie chart: the ring draws on, then the slice lights up and pulls out along its own direction. */
+const Pie: React.FC<{ part: Extract<Part, { part: "pie" }>; ctx: Ctx }> = ({ part, ctx }) => {
+  const frame = useCurrentFrame();
+  const pal = LOOKS[ctx.look];
+  const start = toFrame(part.at ?? 0);
+  const R = 190;
+  const draw = progress(frame, start, 16);
+  const pull = progress(frame, start + 14, 12, back);
+  const angle = (Math.max(1, part.percent) / 100) * Math.PI * 2;
+  const mid = -Math.PI / 2 + angle / 2;
+  const pt = (a: number) => `${Math.cos(a) * R},${Math.sin(a) * R}`;
+  const a0 = -Math.PI / 2;
+  const slice = `M0,0 L${pt(a0)} A${R},${R} 0 ${angle > Math.PI ? 1 : 0} 1 ${pt(a0 + angle)} Z`;
+  const accent = toneColour("lime", ctx.look);
+  const circ = 2 * Math.PI * R;
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+      <svg width={460} height={460} viewBox="-230 -230 460 460" style={{ overflow: "visible" }}>
+        <circle r={R} fill={ctx.look === "dark" ? "rgba(255,255,255,0.07)" : "rgba(17,18,20,0.06)"} />
+        <circle r={R} fill="none" stroke={pal.muted} strokeWidth={5} strokeDasharray={circ} strokeDashoffset={circ * (1 - draw)} transform="rotate(-90)" opacity={0.7} />
+        <g transform={`translate(${Math.cos(mid) * 46 * pull} ${Math.sin(mid) * 46 * pull})`} opacity={progress(frame, start + 10, 6)}>
+          <path d={slice} fill={accent} style={{ filter: `drop-shadow(0 0 ${22 * pull}px ${accent})` }} />
+        </g>
+      </svg>
+      {part.label ? <div style={{ fontFamily: KEYWORD_FONT, fontWeight: 800, fontSize: 150, letterSpacing: -7, color: accent, opacity: pull, transform: `scale(${0.8 + 0.2 * pull})` }}>{part.label}</div> : null}
+    </div>
+  );
+};
+
+/** Coins that fall into one box, then change course and travel in an arc to the other. */
+const Flow: React.FC<{ part: Extract<Part, { part: "flow" }>; ctx: Ctx }> = ({ part, ctx }) => {
+  const frame = useCurrentFrame();
+  const pal = LOOKS[ctx.look];
+  const turn = toFrame(part.turn.at);
+  const turned = progress(frame, turn, 10, easeInOut);
+  const accent = toneColour("lime", ctx.look);
+  const W = 952, H = 520, BOX = 410, BOXH = 150;
+  const leftX = BOX / 2, rightX = W - BOX / 2, topY = H - BOXH;
+  const box = (label: string, x: number, on: number, dimmed: number) => (
+    <div style={{ position: "absolute", left: x - BOX / 2, top: topY, width: BOX, height: BOXH, borderRadius: 26, background: pal.card, border: `4px solid ${on > 0.5 ? accent : pal.cardBorder}`, boxShadow: on > 0.5 ? `0 0 ${50 * on}px ${accent}55` : pal.cardShadow, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", fontSize: 40, fontWeight: 800, lineHeight: 1.1, color: pal.ink, opacity: 1 - dimmed * 0.55, padding: 16 }}>{label}</div>
+  );
+  return (
+    <div style={{ position: "relative", width: W, height: H }}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const LOOP = 36;
+        const local = (frame + i * 4) % LOOP;
+        const born = frame - local; // the frame this coin started its trip
+        const t = local / LOOP;
+        const across = born >= turn;
+        const spread = ((i * 53) % 120) - 60;
+        // Falling coins speed up (ease in); crossing coins follow an arc, never a straight line.
+        const x = across ? leftX + (rightX - leftX) * (t * t * (3 - 2 * t)) : leftX + spread;
+        const y = across ? topY - 30 - Math.sin(t * Math.PI) * 250 : -60 + (topY - 10) * t * t;
+        return (
+          <div key={i} style={{ position: "absolute", left: x - 30, top: y, width: 60, height: 60, borderRadius: 30, background: "#FCCC6C", border: "4px solid #C98F1D", color: "#7A5200", fontWeight: 800, fontSize: 34, display: "flex", alignItems: "center", justifyContent: "center", opacity: Math.min(1, t * 8) * Math.min(1, (1 - t) * 8), transform: `rotate(${frame * 6 + i * 40}deg)` }}>$</div>
+        );
+      })}
+      {box(part.from, leftX, 0, turned)}
+      {box(part.to, rightX, turned, 0)}
     </div>
   );
 };
@@ -228,6 +294,8 @@ const PartView: React.FC<{ part: Part; ctx: Ctx }> = ({ part, ctx }) => {
     case "count": return <Count part={part} ctx={ctx} />;
     case "names": return <Names part={part} ctx={ctx} />;
     case "ledger": return <Ledger part={part} ctx={ctx} />;
+    case "pie": return <Pie part={part} ctx={ctx} />;
+    case "flow": return <Flow part={part} ctx={ctx} />;
   }
 };
 
@@ -240,7 +308,7 @@ export const PartList: React.FC<{ parts: Part[]; ctx: Ctx }> = ({ parts, ctx }) 
         const p = progress(frame, toFrame(part.at ?? i * PART_STAGGER), ENTER);
         const grow = part.part === "table" ? { flex: 1, minWidth: 0 } : {};
         return (
-          <div key={i} style={{ display: "flex", justifyContent: "center", width: part.part === "table" || part.part === "pill" || part.part === "mascot" || part.part === "count" ? undefined : "100%", opacity: p, transform: `translateY(${(1 - p) * 34}px) scale(${0.97 + p * 0.03})`, fontFamily: FONT, ...grow }}>
+          <div key={i} style={{ display: "flex", justifyContent: "center", width: part.part === "table" || part.part === "pill" || part.part === "mascot" || part.part === "count" || part.part === "pie" || part.part === "flow" ? undefined : "100%", opacity: p, transform: `translateY(${(1 - p) * 34}px) scale(${0.97 + p * 0.03})`, fontFamily: FONT, ...grow }}>
             <PartView part={part} ctx={ctx} />
           </div>
         );
