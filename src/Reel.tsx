@@ -5,6 +5,7 @@ import { Captions } from "./components/Captions";
 import { ClipScene } from "./components/ClipScene";
 import { InsertScene } from "./components/InsertScene";
 import { PresenterScene } from "./components/PresenterScene";
+import { BuildScene } from "./components/BuildScene";
 import { SlamScene } from "./components/SlamScene";
 import { TextScene } from "./components/TextScene";
 import { FONT } from "./looks";
@@ -32,7 +33,7 @@ const ProgressBar: React.FC<{ theme: Theme }> = ({ theme }) => {
 };
 
 /** What the captions and logo sit on in this scene. */
-const surface = (s: ResolvedScene): Look => (s.type === "insert" ? s.look : s.type === "slam" ? s.look ?? "dark" : s.type === "clip" && s.tilt ? "light" : "dark");
+const surface = (s: ResolvedScene): Look => (s.type === "insert" ? s.look : s.type === "slam" || s.type === "buildup" ? s.look ?? "dark" : s.type === "clip" && s.tilt ? "light" : "dark");
 
 // To add a scene type: add its spec to SceneSpec in types.ts, a component in components/, and a case here.
 const SceneView: React.FC<{ scene: ResolvedScene; frames: number; isLast: boolean; props: ReelProps }> = ({ scene, frames, isLast, props }) => {
@@ -40,6 +41,7 @@ const SceneView: React.FC<{ scene: ResolvedScene; frames: number; isLast: boolea
     case "presenter": return <PresenterScene scene={scene} frames={frames} />;
     case "insert": return <InsertScene scene={scene} />;
     case "slam": return <SlamScene scene={scene} />;
+    case "buildup": return <BuildScene scene={scene} />;
     case "endcard": return <EndCard brand={props.brand} />;
     case "clip": return <><ClipScene scene={scene} theme={props.theme} frames={frames} isLast={isLast} />{scene.frame === "none" ? null : <LogoBug on={surface(scene)} />}</>;
     default: return <><TextScene scene={scene} theme={props.theme} frames={frames} isLast={isLast} /><LogoBug on="dark" /></>;

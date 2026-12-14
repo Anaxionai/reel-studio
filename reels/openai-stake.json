@@ -5,11 +5,10 @@
     {
       "type": "insert",
       "look": "dark",
-      "kicker": "Someone is ready to buy a slice of",
-      "keyword": "OPENAI",
+      "keyword": "WHO'S BUYING?",
       "sfx": [
         {
-          "at": 0.1,
+          "at": 0.97,
           "name": "whoosh"
         },
         {
@@ -23,21 +22,20 @@
           "part": "pie",
           "percent": 5,
           "label": "5%",
-          "at": 0.97
+          "logo": "openai",
+          "at": -1,
+          "sliceAt": 0.97
         },
         {
           "part": "count",
           "to": 42,
           "prefix": "$",
           "suffix": "B",
-          "label": "the price",
-          "tone": "white",
           "size": 230,
           "at": 4.1
         }
       ],
       "bg": "live",
-      "enter": "zoom",
       "exit": "whip",
       "punch": [
         {
@@ -45,7 +43,8 @@
           "scale": 1.08
         }
       ],
-      "say": "OpenAI-യുടെ അഞ്ച് ശതമാനം വാങ്ങാൻ ഒരാൾ റെഡി ആണ്. വില? നാൽപ്പത്തിരണ്ട് ബില്യൺ ഡോളർ."
+      "say": "OpenAI-യുടെ അഞ്ച് ശതമാനം വാങ്ങാൻ ഒരാൾ റെഡി ആണ്. വില? നാൽപ്പത്തിരണ്ട് ബില്യൺ ഡോളർ.",
+      "tone": "white"
     },
     {
       "type": "slam",
@@ -121,28 +120,11 @@
           ]
         },
         {
-          "part": "row",
-          "at": 7.05,
-          "parts": [
-            {
-              "part": "count",
-              "to": 5,
-              "suffix": "%",
-              "at": 7.05,
-              "label": "stake",
-              "size": 150
-            },
-            {
-              "part": "count",
-              "to": 42,
-              "prefix": "$",
-              "suffix": "B",
-              "tone": "white",
-              "at": 8.1,
-              "label": "value",
-              "size": 150
-            }
-          ]
+          "part": "news",
+          "source": "Financial Times",
+          "date": "2 Jul 2026",
+          "text": "OpenAI proposes a 5% stake for the US government",
+          "at": 6.22
         }
       ],
       "bg": "live",
@@ -179,40 +161,42 @@
       "say": "പക്ഷേ ഇവിടെ ഒരു twist ഉണ്ട്. സാധാരണ ഒരു government private company-ൽ share എടുക്കാറില്ല."
     },
     {
-      "type": "insert",
+      "type": "buildup",
+      "say": "ഇത് OpenAI-ൽ മാത്രം നിൽക്കില്ല. Google. Meta. Anthropic. എല്ലാരും ഇതുപോലെ ചെയ്യണം എന്നാണ് proposal.",
       "look": "dark",
       "kicker": "It doesn't stop at OpenAI",
-      "keyword": "ALL OF THEM",
-      "parts": [
+      "steps": [
         {
-          "part": "names",
-          "items": [
-            {
-              "text": "OpenAI",
-              "tag": "5%",
-              "at": 0.47
-            },
-            {
-              "text": "Google",
-              "tag": "5%",
-              "at": 2.33
-            },
-            {
-              "text": "Meta",
-              "tag": "5%",
-              "at": 2.67
-            },
-            {
-              "text": "Anthropic",
-              "tag": "5%",
-              "at": 3.27
-            }
-          ]
+          "at": 0.47,
+          "logo": "openai",
+          "text": "OpenAI",
+          "tag": "5%"
+        },
+        {
+          "at": 2.33,
+          "logo": "google",
+          "text": "Google",
+          "tag": "5%"
+        },
+        {
+          "at": 2.67,
+          "logo": "meta",
+          "text": "Meta",
+          "tag": "5%"
+        },
+        {
+          "at": 3.27,
+          "logo": "anthropic",
+          "text": "Anthropic",
+          "tag": "5%"
         }
       ],
-      "bg": "live",
-      "exit": "zoom",
-      "say": "ഇത് OpenAI-ൽ മാത്രം നിൽക്കില്ല. Google. Meta. Anthropic. എല്ലാരും ഇതുപോലെ ചെയ്യണം എന്നാണ് proposal."
+      "finale": {
+        "at": 4.17,
+        "text": "ALL OF THEM",
+        "tone": "lime"
+      },
+      "exit": "zoom"
     },
     {
       "type": "insert",
@@ -240,7 +224,13 @@
             "text": "UNITED STATES OF AMERICA",
             "stamp": "USA"
           },
-          "at": 0.2
+          "at": 0.2,
+          "logos": [
+            "openai",
+            "google",
+            "meta",
+            "anthropic"
+          ]
         }
       ],
       "bg": "live",
@@ -259,6 +249,12 @@
       "keyword": "WHO GETS PAID?",
       "tone": "white",
       "parts": [
+        {
+          "part": "mascot",
+          "size": 190,
+          "holds": "coin",
+          "at": 0.1
+        },
         {
           "part": "flow",
           "from": "A few billionaires",
@@ -286,6 +282,12 @@
           "text": "Status: proposal",
           "tone": "blue",
           "at": 0.89
+        },
+        {
+          "part": "mascot",
+          "size": 280,
+          "enter": "peek",
+          "at": 2.08
         }
       ],
       "bg": "live",

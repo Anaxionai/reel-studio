@@ -29,7 +29,11 @@ Scene types:
   `parts`: `pill`, `text`, `table`, `code`, `list`, `slider`, `window`, `row`, `mascot` (`mood`),
   `count` (number that counts up), `names` (chips that drop in, optional strike-through), `ledger` (list with one reveal).
   Also `pie` (slice lights up and pulls out) and `flow` (coins change course from one box to another). `bg: "live"` adds a moving grid.
+  Real things: `logo` (marks in `public/logos`, credits there), `news` (an attributed note in our own words, never a copy of the
+  publisher's page), `image` (a photo you have the right to use). `names`, `ledger` and `pie` take logos too.
+  `mascot` takes `holds` (`coin`, `slice`) and `enter: "peek"`. A part with a negative `at` is already on screen in the first frame (cold open).
 - `slam`: full-screen kinetic words, one `beats` entry per spoken beat.
+- `buildup`: one stage that builds up; each `steps` entry lands large, then shrinks onto a shelf when the next arrives; `finale` closes it.
 - Any scene: `sfx` plays files from `public/sfx` (at most 5 in a reel); `enter` / `exit` (`zoom`, `whip`) and `punch` are camera moves.
   The house default is still a hard cut; use camera moves on the big beats only.
 - `clip`: a video in a `phone` / `browser` frame or `none` (full screen); `zoom`, `focus`, `zoomAt`;

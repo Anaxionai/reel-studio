@@ -108,3 +108,16 @@ Two phases are visible. Until 3 Dec: **yellow** condensed keywords, cutaways as 
 blurred speaker, flat illustrations, and a light grey contact end card (wordmark, "Contact Us" chip, phone number) on
 almost every reel. From 5 Dec: **lime** keywords in the Z block, **full-frame** cutaways (code, product screens, pastel UI).
 reel-studio builds the later system. The card cutaway and the light contact end card are not built.
+
+## What the standout Shorts do (studied 14 Dec 2026)
+
+Twelve Shorts that beat their own channel's median (Zack D. Films, ByteByteGo, Kurzgesagt, Fireship, Dhruv Rathee,
+Think School, JR Studio, Vox, Johnny Harris). A small sample from very large channels: use it for format, not as proof.
+
+- The first frame already shows the subject (an object, a logo, a face) with a short question. No intro line.
+- Animated ones stay on one stage that changes, with 0 to 4 hard cuts in a minute; talking-head ones cut 10 to 30 times.
+- Real, recognisable things are on screen: logos, product screens, places. Abstract shapes alone are rare.
+- A character with a visible reaction carries the story where there is no presenter.
+- Animated standouts run 52 to 70 seconds.
+
+We take the structure, in our colours, type and mascot. We do not reuse anyone's footage, script or edit.
