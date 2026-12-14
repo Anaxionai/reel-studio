@@ -1,0 +1,33 @@
+{
+  "theme": {
+    "bg": "#070707",
+    "bg2": "#083CA5",
+    "accent": "#1EB9FE",
+    "text": "#FFFFFF",
+    "muted": "#A3B1C6"
+  },
+  "brand": {
+    "tagline": "We don't teach. We forge.",
+    "phone": "+91 79944 45401",
+    "site": "anaxionai.com"
+  },
+  "captions": "plain",
+  "progressBar": false,
+  "tts": {
+    "default": "kokoro",
+    "fallback": ["windows"],
+    "providers": {
+      "kokoro": { "voice": "af_heart", "speed": 1.0, "modelDir": "models/kokoro" },
+      "windows": { "rate": 0 },
+      "elevenlabs": { "keyEnv": "ELEVENLABS_API_KEY", "voice": "", "model": "eleven_multilingual_v2" },
+      "deepgram": { "keyEnv": "DEEPGRAM_API_KEY", "voice": "aura-2-thalia-en" }
+    }
+  },
+  "stt": {
+    "default": "whisper",
+    "providers": {
+      "whisper": { "model": "small", "language": "" },
+      "deepgram": { "keyEnv": "DEEPGRAM_API_KEY", "model": "nova-3" }
+    }
+  }
+}

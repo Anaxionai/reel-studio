@@ -1,0 +1,17 @@
+// Try a voice without building a reel:
+//   npm run voice -- "Text to speak" [--provider kokoro] [--voice af_heart] [--out out/test]
+import { mkdirSync } from "node:fs";
+import path from "node:path";
+import { loadConfig } from "./lib/config";
+import { fromRoot, parseArgs, probe } from "./lib/tools";
+import { pickTts } from "./providers/tts";
+
+const { flags, rest } = parseArgs();
+const text = rest.join(" ");
+if (!text) throw new Error('Usage: npm run voice -- "Text to speak" [--provider <name>] [--voice <voice>]');
+
+const picked = pickTts(loadConfig(), flags.provider, flags.voice ? { voice: flags.voice } : {});
+mkdirSync(fromRoot("out"), { recursive: true });
+const out = path.resolve(`${flags.out ?? fromRoot("out", `voice-${picked.provider.name}`)}.${picked.provider.ext}`);
+await picked.provider.synth(text, out, picked.settings);
+console.log(`${picked.provider.name} (${picked.provider.tier}) -> ${out}  ${probe(out).duration.toFixed(2)} s`);

@@ -1,0 +1,33 @@
+{
+  "name": "reel-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Code-driven faceless reel and shorts generator (Remotion + FFmpeg + TTS), built to be driven by Claude.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "make": "tsx scripts/make.ts",
+    "voice": "tsx scripts/voice.ts",
+    "record": "tsx scripts/record.ts",
+    "prep": "tsx scripts/prep.ts",
+    "doctor": "tsx scripts/doctor.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "dotenv": "^16.4.5",
+    "hyperframes": "^0.10.43",
+    "playwright": "^1.66.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

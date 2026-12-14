@@ -1,0 +1,13 @@
+node_modules/
+out/
+public/gen/
+models/
+.env
+recordings/auth*.json
+*.words.json
+# footage is large; keep it out of git unless you decide otherwise
+public/clips/*
+!public/clips/.gitkeep
+public/music/*
+!public/music/.gitkeep
+reference/

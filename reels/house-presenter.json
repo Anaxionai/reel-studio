@@ -1,0 +1,97 @@
+{
+  "id": "house-presenter",
+  "track": "clips/ref-talk.mp4",
+  "captions": "plain",
+  "subtitles": [
+    { "start": 0.4, "end": 3.0, "text": "ഒരു simple SQL question ചോദിക്കട്ടെ?" },
+    { "start": 3.2, "end": 6.0, "text": "80% freshers ഇത് തെറ്റിക്കും." },
+    { "start": 6.2, "end": 9.5, "text": "LEFT JOIN എല്ലാ customers-നെയും കാണിക്കും." },
+    { "start": 9.7, "end": 12.8, "text": "പക്ഷേ WHERE clause right table-ൽ ആണെങ്കിൽ?" },
+    { "start": 13.0, "end": 16.0, "text": "അത് INNER JOIN ആയി മാറും." },
+    { "start": 16.2, "end": 20.0, "text": "Visual Lab-ൽ ഇത് നേരിട്ട് കാണാം." },
+    { "start": 20.2, "end": 24.0, "text": "Slider നീക്കി ഓരോ step-ഉം നോക്കൂ." },
+    { "start": 24.2, "end": 27.0, "text": "നിങ്ങളുടെ answer comment ചെയ്യൂ." },
+    { "start": 27.2, "end": 30.0, "text": "Waitlist-ൽ join ചെയ്യാൻ link in bio." }
+  ],
+  "scenes": [
+    {
+      "type": "presenter",
+      "from": 0,
+      "to": 6,
+      "overlays": [
+        { "at": 0.4, "kicker": "ഒരു simple", "keyword": "SQL QUESTION", "tone": "lime" },
+        { "at": 3.2, "kicker": "freshers-ൽ", "keyword": "80%", "tone": "red" }
+      ],
+      "zooms": [{ "at": 3.2, "scale": 1.18 }]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "from": 6,
+      "to": 13,
+      "kicker": "WHERE clause-ൽ",
+      "keyword": "RIGHT TABLE",
+      "tone": "red",
+      "parts": [
+        { "part": "pill", "text": "LEFT JOIN", "tone": "blue", "at": 6.3 },
+        { "part": "code", "lines": ["WHERE o.status = 'paid'"], "at": 9.7 },
+        {
+          "part": "row",
+          "at": 6.8,
+          "parts": [
+            { "part": "table", "title": "customers", "columns": ["id", "name"], "rows": [["1", "Asha"], ["2", "Ben"], ["3", "Chen"]], "label": "LEFT TABLE" },
+            { "part": "table", "title": "orders", "columns": ["id", "status"], "rows": [["#101", "paid"], ["NULL", "?"], ["#102", "paid"]], "label": "RIGHT TABLE", "tone": "red", "flagRow": 2, "at": 7.4 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "presenter",
+      "from": 13,
+      "to": 16,
+      "overlays": [{ "at": 13.2, "kicker": "ഇപ്പോൾ", "keyword": "CONFUSED?", "tone": "red" }],
+      "zooms": [{ "at": 13, "scale": 1.12 }]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "from": 16,
+      "to": 24,
+      "kicker": "Anaxion-ന്റെ Interactive",
+      "keyword": "VISUAL LAB",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Visual Lab",
+          "tag": "INTERACTIVE",
+          "parts": [
+            {
+              "part": "code",
+              "lines": ["SELECT c.name, o.id", "FROM customers c", "LEFT JOIN orders o ON o.cust_id = c.id", "WHERE o.status = 'paid'"],
+              "highlight": [{ "at": 16, "line": 2 }, { "at": 19, "line": 3 }, { "at": 21.5, "line": 4 }]
+            },
+            {
+              "part": "list",
+              "title": "Result",
+              "rows": [["Asha", "#101"], ["Ben", "NULL"], ["Chen", "#102"]],
+              "states": [{ "at": 21.8, "rows": [["Asha", "#101"], ["Chen", "#102"]] }]
+            },
+            { "part": "slider", "labels": ["FROM", "JOIN", "WHERE"], "steps": [{ "at": 18.6, "to": 1 }, { "at": 21.1, "to": 2 }], "cursor": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "presenter",
+      "from": 24,
+      "to": 30,
+      "chips": [
+        { "at": 24.3, "label": "Comment your answer", "kind": "check" },
+        { "at": 25.2, "label": "Share with your SQL friend", "kind": "check", "click": true },
+        { "at": 27.2, "label": "Join the Waitlist", "kind": "button", "click": true },
+        { "at": 27.7, "label": "Link in bio", "kind": "chip" }
+      ]
+    },
+    { "type": "endcard", "duration": 2.6 }
+  ]
+}

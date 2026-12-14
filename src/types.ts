@@ -1,0 +1,162 @@
+// Shared between the pipeline scripts (scripts/) and the Remotion compositions (src/).
+// This file is the reference for what a reel spec (reels/<id>.json) may contain.
+
+/** One spoken word. Times are seconds from the start of its scene. */
+export type Word = { text: string; start: number; end: number };
+/** One caption line. Times are seconds from the start of its scene. */
+export type Line = { text: string; start: number; end: number };
+
+export type Theme = { bg: string; bg2: string; accent: string; text: string; muted: string };
+
+/** Colour roles from docs/STYLE.md: lime = topic or good, red = problem, blue = label, white = neutral. */
+export type Tone = "lime" | "red" | "blue" | "white";
+/** The two insert styles: light for concepts and problems, dark for product and code. */
+export type Look = "light" | "dark";
+
+/** Per-reel voice override. Anything left out comes from reel.config.json. */
+export type VoiceSpec = { provider?: string; voice?: string; model?: string; speed?: number };
+
+/**
+ * TIME RULE: every `at` is in seconds from the start of its scene, EXCEPT in a scene that has
+ * `from`/`to` (a cut from the talk track): there every `at` is talk-track time, as read off the transcript.
+ */
+type SceneCommon = {
+  /** Voiceover line (synthetic voice). Not used in scenes cut from the talk track. */
+  say?: string;
+  /** Force the scene length in seconds. */
+  duration?: number;
+  /** Cut from the reel's talk track: start and end in track seconds. */
+  from?: number;
+  to?: number;
+};
+
+/** Small kicker line plus one big keyword, top left. */
+export type Overlay = { at: number; for?: number; kicker?: string; keyword: string; tone?: Tone };
+/** Tappable-looking call-to-action chip over the presenter. `click` shows the cursor pressing it. */
+export type Chip = { at: number; label: string; kind?: "check" | "button" | "chip"; click?: boolean };
+
+export type TextSceneSpec = SceneCommon & {
+  type: "hook" | "text" | "cta";
+  /** On-screen headline. Wrap words in *asterisks* to colour them with the accent. */
+  text: string;
+  sub?: string;
+  /** Show the animated AX Tutor icon; it "talks" in time with the voiceover. */
+  mascot?: boolean;
+};
+
+export type ClipSceneSpec = SceneCommon & {
+  type: "clip";
+  /** Video path relative to public/, for example "clips/portal.mp4". */
+  src: string;
+  frame?: "phone" | "browser" | "none";
+  title?: string;
+  url?: string;
+  startFrom?: number;
+  /** End scale of the zoom, for example 1.08. 1 turns it off. */
+  zoom?: number;
+  /** Zoom target inside the clip, [x, y] from 0 to 1. */
+  focus?: [number, number];
+  /** If set, the zoom is a quick punch-in at this second instead of a slow push-in. */
+  zoomAt?: number;
+  clipVolume?: number;
+  /** Caption the clip's own speech with the transcription provider. */
+  transcribe?: boolean;
+  /** Show the recording tilted in 3D on a light background (house style for portal recordings). */
+  tilt?: boolean;
+  /** Gold glow around the element in use. box = [x, y, width, height] as fractions of the clip. */
+  glow?: { at: number; for?: number; box: [number, number, number, number] }[];
+};
+
+/** A person talking to camera, full screen, with keyword overlays, punch zooms and chips. */
+export type PresenterSceneSpec = SceneCommon & {
+  type: "presenter";
+  /** Video relative to public/. Leave out to use the reel's talk track. */
+  src?: string;
+  startFrom?: number;
+  overlays?: Overlay[];
+  /** Punch-in / punch-out: from `at`, hold this scale (1 = full frame). */
+  zooms?: { at: number; scale: number }[];
+  /** Where the face is, [x, y] from 0 to 1, so zooms stay on it. Default [0.5, 0.35]. */
+  focus?: [number, number];
+  chips?: Chip[];
+  volume?: number;
+};
+
+type PartCommon = { /** When the part appears. Default: staggered in order. */ at?: number };
+/** Building blocks of an insert, stacked top to bottom. */
+export type Part = PartCommon &
+  (
+    | { part: "pill"; text: string; tone?: Tone }
+    | { part: "text"; text: string }
+    | { part: "table"; title: string; columns?: string[]; rows: string[][]; label?: string; tone?: "blue" | "red"; flagRow?: number }
+    | { part: "code"; lines: string[]; highlight?: number | { at: number; line: number }[] }
+    | { part: "list"; title?: string; rows: string[][]; states?: { at: number; rows: string[][] }[] }
+    | { part: "slider"; labels: string[]; steps: { at: number; to: number }[]; cursor?: boolean }
+    | { part: "window"; title: string; tag?: string; parts: Part[] }
+    | { part: "row"; parts: Part[] }
+    | { part: "mascot"; size?: number }
+  );
+
+/** A motion-graphic cutaway in one of the two house styles. */
+export type InsertSceneSpec = SceneCommon & {
+  type: "insert";
+  look: Look;
+  kicker?: string;
+  keyword?: string;
+  tone?: Tone;
+  parts: Part[];
+};
+
+/** Closing brand card: logo, tagline, phone. Text comes from `brand` in reel.config.json. */
+export type EndCardSceneSpec = SceneCommon & { type: "endcard" };
+
+export type SceneSpec = TextSceneSpec | ClipSceneSpec | PresenterSceneSpec | InsertSceneSpec | EndCardSceneSpec;
+
+export type ReelSpec = {
+  id: string;
+  voice?: VoiceSpec;
+  theme?: Partial<Theme>;
+  /** false = no captions. "plain" = sentence captions (house style). "words" = word-by-word highlight.
+   *  "whisper" = "words" with timings measured by the transcription provider. Default from reel.config.json. */
+  captions?: boolean | "plain" | "words" | "whisper";
+  music?: { src: string; volume?: number };
+  /** The presenter's talk video (relative to public/). Scenes with from/to cut from it and its
+   *  sound runs under inserts, so the talk is continuous while the picture cuts away. */
+  track?: string;
+  /** Captions for the talk track, in track seconds. Leave out to transcribe it automatically. */
+  subtitles?: Line[];
+  scenes: SceneSpec[];
+};
+
+export type Brand = { tagline: string; phone?: string; site?: string };
+
+export type ResolvedScene = SceneSpec & {
+  seconds: number;
+  /** Synthetic voiceover file relative to public/. */
+  audio?: string;
+  audioLead: number;
+  /** Talk-track sound to play under a cutaway. */
+  trackAudio?: { src: string; startFrom: number };
+  words: Word[];
+  lines?: Line[];
+  clipWidth?: number;
+  clipHeight?: number;
+};
+
+export type ReelProps = {
+  theme: Theme;
+  brand: Brand;
+  captions: false | "plain" | "words";
+  progressBar: boolean;
+  music?: { src: string; volume?: number };
+  scenes: ResolvedScene[];
+};
+
+export const FPS = 30;
+export const WIDTH = 1080;
+export const HEIGHT = 1920;
+
+export const DEFAULT_THEME: Theme = { bg: "#0B1020", bg2: "#1B1445", accent: "#8B7BFF", text: "#FFFFFF", muted: "#A9B0C7" };
+export const DEFAULT_BRAND: Brand = { tagline: "" };
+
+export const sceneFrames = (s: { seconds: number }) => Math.max(1, Math.round(s.seconds * FPS));

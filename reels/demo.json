@@ -1,0 +1,38 @@
+{
+  "id": "demo",
+  "scenes": [
+    {
+      "type": "hook",
+      "text": "Stop learning to code the *slow* way.",
+      "say": "Stop learning to code the slow way."
+    },
+    {
+      "type": "text",
+      "text": "Build real projects. Get *real* feedback.",
+      "sub": "Every task is reviewed, not just auto-graded.",
+      "say": "Build real projects, and get real feedback on every task."
+    },
+    {
+      "type": "clip",
+      "src": "clips/sample.mp4",
+      "frame": "browser",
+      "url": "example.com",
+      "title": "Your whole course, one board",
+      "say": "Everything you need sits on one board, so you always know what comes next.",
+      "zoom": 1.12,
+      "focus": [0.5, 0.3]
+    },
+    {
+      "type": "cta",
+      "text": "Start your first task *today*.",
+      "sub": "Link in bio",
+      "say": "Start your first task today."
+    },
+    {
+      "type": "clip",
+      "src": "brand/outro-9x16.mp4",
+      "frame": "none",
+      "zoom": 1
+    }
+  ]
+}

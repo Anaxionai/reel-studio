@@ -1,0 +1,79 @@
+{
+  "id": "house-faceless",
+  "captions": "words",
+  "scenes": [
+    {
+      "type": "hook",
+      "mascot": true,
+      "text": "This SQL query looks *right*.",
+      "say": "This SQL query looks right. It is not."
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "WHERE on the",
+      "keyword": "RIGHT TABLE",
+      "tone": "red",
+      "say": "A left join keeps every customer. But filter the right table in the where clause, and the empty rows vanish.",
+      "parts": [
+        { "part": "pill", "text": "LEFT JOIN", "tone": "blue" },
+        { "part": "code", "lines": ["WHERE o.status = 'paid'"], "at": 3.2 },
+        {
+          "part": "row",
+          "at": 0.5,
+          "parts": [
+            { "part": "table", "title": "customers", "columns": ["id", "name"], "rows": [["1", "Asha"], ["2", "Ben"], ["3", "Chen"]], "label": "LEFT TABLE" },
+            { "part": "table", "title": "orders", "columns": ["id", "status"], "rows": [["#101", "paid"], ["NULL", "?"], ["#102", "paid"]], "label": "RIGHT TABLE", "tone": "red", "flagRow": 2, "at": 1.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Step through it in the",
+      "keyword": "VISUAL LAB",
+      "say": "Drag the slider and watch each clause run. Three rows after the join. Two after the where.",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Visual Lab",
+          "tag": "INTERACTIVE",
+          "parts": [
+            {
+              "part": "code",
+              "lines": ["SELECT c.name, o.id", "FROM customers c", "LEFT JOIN orders o ON o.cust_id = c.id", "WHERE o.status = 'paid'"],
+              "highlight": [{ "at": 0, "line": 2 }, { "at": 2.4, "line": 3 }, { "at": 4.6, "line": 4 }]
+            },
+            {
+              "part": "list",
+              "title": "Result",
+              "rows": [["Asha", "#101"], ["Ben", "NULL"], ["Chen", "#102"]],
+              "states": [{ "at": 4.9, "rows": [["Asha", "#101"], ["Chen", "#102"]] }]
+            },
+            { "part": "slider", "labels": ["FROM", "JOIN", "WHERE"], "steps": [{ "at": 2.0, "to": 1 }, { "at": 4.2, "to": 2 }], "cursor": true }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "clip",
+      "src": "clips/sample.mp4",
+      "frame": "browser",
+      "url": "example.com",
+      "tilt": true,
+      "title": "Recorded from the portal",
+      "say": "Screen recordings sit tilted on white, with a glow on the part in use.",
+      "zoom": 1.04,
+      "glow": [{ "at": 1.2, "box": [0.3, 0.3, 0.4, 0.14] }]
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "text": "Comment your *answer*.",
+      "sub": "Link in bio",
+      "say": "Comment your answer, and follow for the next one."
+    },
+    { "type": "endcard", "duration": 2.6 }
+  ]
+}
