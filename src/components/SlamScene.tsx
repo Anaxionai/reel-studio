@@ -5,7 +5,7 @@ import { easeInOut, progress } from "../motion";
 import type { ResolvedScene, SlamSceneSpec } from "../types";
 import { LogoBug } from "./Brand";
 import { toFrame } from "./Keyword";
-import { LiveBg } from "./LiveBg";
+import { Backdrop } from "./Backdrop";
 
 const FIT = 1540; // font size x characters that fills the 952 px text width in Inter Tight 800
 
@@ -22,7 +22,7 @@ export const SlamScene: React.FC<{ scene: ResolvedScene & SlamSceneSpec }> = ({ 
   const swap = scene.mode === "swap";
   return (
     <AbsoluteFill style={{ background: pal.background }}>
-      <LiveBg look={look} />
+      <Backdrop backdrop={scene.backdrop} look={look} live />
       <LogoBug on={look} />
       <div style={{ position: "absolute", left: 64, right: 64, top: 300, bottom: 560, display: "flex", flexDirection: "column", justifyContent: "center", gap: 14 }}>
         {scene.beats.map((b, i) => {

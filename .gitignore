@@ -11,3 +11,5 @@ public/clips/*
 public/music/*
 !public/music/.gitkeep
 reference/
+public/bg/*
+!public/bg/.gitkeep

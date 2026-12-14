@@ -4,7 +4,7 @@ import { FONT, LOOKS } from "../looks";
 import { FPS, type InsertSceneSpec, type ResolvedScene } from "../types";
 import { LogoBug } from "./Brand";
 import { Keyword } from "./Keyword";
-import { LiveBg } from "./LiveBg";
+import { Backdrop } from "./Backdrop";
 import { PartList } from "./Parts";
 
 /** A cutaway in the light or dark house style: logo, optional kicker + keyword, then the parts. */
@@ -16,7 +16,7 @@ export const InsertScene: React.FC<{ scene: ResolvedScene & InsertSceneSpec }> =
   const push = Math.min(0.97 + (useCurrentFrame() / FPS) * 0.03, 1.06);
   return (
     <AbsoluteFill style={{ background: pal.background, fontFamily: FONT }}>
-      {scene.bg === "live" ? <LiveBg look={scene.look} /> : null}
+      <Backdrop backdrop={scene.backdrop} look={scene.look} live={scene.bg === "live"} />
       <LogoBug on={scene.look} />
       {titled ? <Keyword kicker={scene.kicker} keyword={scene.keyword!} tail={scene.tail} tone={scene.tone ?? pal.keyword} on={scene.look} from={0} /> : null}
       {/* Inserts hard-cut in and out (house style), so there is no scene fade here. */}

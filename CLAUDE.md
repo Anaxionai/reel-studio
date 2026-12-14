@@ -45,6 +45,9 @@ Scene types:
 - Website: `npm run record -- web --url <url> --out <name> [--mobile] [--steps recordings/<x>.json] [--auth recordings/auth.json]`
 - Signed-in pages: the user runs `npm run record -- login --url <login url> --auth recordings/auth.json` and signs in by hand. Never type credentials for them.
 - Whole screen or one window: `npm run record -- screen --out <name> --seconds 20 [--window "Title"]`
+- Generated backgrounds: `npm run bg -- "what to show" --out <name> [--kind image] [--image <still to animate>]` (Higgsfield, paid per run;
+  ask before running it). The file lands in `public/bg/`; put it behind an insert, slam or buildup scene with `"backdrop": { "src": "bg/<name>.mp4" }`.
+  Backgrounds only: no real people, and no generated footage presented as real news footage.
 - Supplied clips go in `public/clips/`. Fix them with `npm run prep -- vertical|silence|trim|loud|sheet` (usage at the top of `scripts/prep.ts`).
 
 ## Configuration

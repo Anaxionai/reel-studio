@@ -20,6 +20,9 @@ export type VoiceSpec = { provider?: string; voice?: string; model?: string; spe
  * TIME RULE: every `at` is in seconds from the start of its scene, EXCEPT in a scene that has
  * `from`/`to` (a cut from the talk track): there every `at` is talk-track time, as read off the transcript.
  */
+/** A clip or still from public/ behind a scene (for example a generated background). `seconds` is filled in by make. */
+export type Backdrop = { src: string; /** 0 to 1, how much it is darkened. Default 0.62. */ dim?: number; seconds?: number };
+
 type SceneCommon = {
   /** Voiceover line (synthetic voice). Not used in scenes cut from the talk track. */
   say?: string;
@@ -33,6 +36,8 @@ type SceneCommon = {
   /** Camera move as the scene starts or ends. Default is the house hard cut. */
   enter?: "zoom" | "whip";
   exit?: "zoom" | "whip";
+  /** Moving or still background behind insert, slam and buildup scenes. */
+  backdrop?: Backdrop;
   /** Quick punch-ins on a beat: in over 4 frames, back out over 12. */
   punch?: { at: number; scale?: number }[];
 };

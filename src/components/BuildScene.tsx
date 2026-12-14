@@ -5,7 +5,7 @@ import { easeInOut, progress } from "../motion";
 import type { BuildSceneSpec, ResolvedScene } from "../types";
 import { LogoBug } from "./Brand";
 import { toFrame } from "./Keyword";
-import { LiveBg } from "./LiveBg";
+import { Backdrop } from "./Backdrop";
 
 const HERO = { x: 540, y: 800, size: 380 };
 const SHELF_Y = 1210;
@@ -31,7 +31,7 @@ export const BuildScene: React.FC<{ scene: ResolvedScene & BuildSceneSpec }> = (
   const accent = toneColour("lime", look);
   return (
     <AbsoluteFill style={{ background: pal.background, fontFamily: FONT }}>
-      <LiveBg look={look} />
+      <Backdrop backdrop={scene.backdrop} look={look} live />
       <LogoBug on={look} />
       <div style={{ position: "absolute", left: 64, right: 64, top: 300 }}>
         {scene.kicker ? <div style={{ fontSize: 48, fontWeight: 500, color: pal.ink }}>{scene.kicker}</div> : null}

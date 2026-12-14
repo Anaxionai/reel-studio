@@ -126,6 +126,12 @@ for (const [i, raw] of spec.scenes.entries()) {
   let seconds = onTrack ? to - from : (scene.duration ?? (speech ? LEAD + speech + TAIL : SILENT));
   const resolved: ResolvedScene = { ...scene, seconds, audio, audioLead: LEAD, words };
 
+  if (scene.backdrop) {
+    const bgAbs = path.join(PUBLIC, scene.backdrop.src);
+    if (!existsSync(bgAbs)) throw new Error(`Scene ${n}: backdrop not found at public/${scene.backdrop.src}`);
+    if (/\.(mp4|webm|mov)$/i.test(bgAbs)) resolved.backdrop = { ...scene.backdrop, seconds: probe(bgAbs).duration };
+  }
+
   if (onTrack) {
     resolved.lines = slice(trackLines, from, to);
     resolved.words = slice(trackWordList, from, to);
