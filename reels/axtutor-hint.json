@@ -1,0 +1,73 @@
+{
+  "id": "axtutor-hint",
+  "captions": "words",
+  "scenes": [
+    {
+      "type": "hook",
+      "mascot": true,
+      "text": "This AI tutor *won't* give you the answer.",
+      "say": "We built an AI tutor that refuses to give you the answer."
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "Ask a chatbot and you",
+      "keyword": "COPY. PASTE.",
+      "tone": "red",
+      "say": "Ask a chatbot to fix your bug and you get working code. You paste it. You learn nothing.",
+      "parts": [
+        { "part": "pill", "text": "Fix my bug", "tone": "blue" },
+        { "part": "code", "lines": ["def average(nums):", "    if not nums:", "        return 0", "    return sum(nums) / len(nums)"], "at": 1.6 },
+        { "part": "pill", "text": "Pasted. Not understood.", "tone": "red", "at": 4.0 }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Ax Tutor gives you a",
+      "keyword": "HINT",
+      "say": "Ax Tutor points at the line, asks you a question, and waits for you to fix it.",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Tutor",
+          "tag": "HINT 1 OF 3",
+          "parts": [
+            {
+              "part": "code",
+              "lines": ["def average(nums):", "    return sum(nums) / len(nums)"],
+              "highlight": [{ "at": 1.0, "line": 2 }]
+            },
+            { "part": "list", "title": "Ax Tutor", "rows": [["What is len(nums)", "?"]], "states": [{ "at": 2.6, "rows": [["What is len(nums)", "?"], ["when the list is empty", "?"]] }] }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "clip",
+      "src": "clips/axtutor-talk.mp4",
+      "frame": "none",
+      "startFrom": 19.6,
+      "duration": 6.4,
+      "clipVolume": 1,
+      "zoom": 1.05
+    },
+    {
+      "type": "clip",
+      "src": "clips/axtutor-talk.mp4",
+      "frame": "none",
+      "startFrom": 36.7,
+      "duration": 2.8,
+      "clipVolume": 1,
+      "zoom": 1.03
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "text": "Would you *learn* this way?",
+      "sub": "Comment your answer",
+      "say": "Would you learn this way? Comment your answer."
+    },
+    { "type": "endcard", "duration": 1.5 }
+  ]
+}
