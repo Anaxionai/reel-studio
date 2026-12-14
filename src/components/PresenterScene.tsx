@@ -14,7 +14,7 @@ const PUNCH = 5; // frames a punch-in takes: fast, eased, never a hard jump
 const Chips: React.FC<{ chips: Chip[] }> = ({ chips }) => {
   const frame = useCurrentFrame();
   return (
-    <div style={{ position: "absolute", left: 64, right: 64, top: 250, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 26, fontFamily: FONT }}>
+    <div style={{ position: "absolute", left: 64, right: 64, top: 300, display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 26, fontFamily: FONT }}>
       {chips.map((c, i) => {
         const at = toFrame(c.at);
         if (frame < at) return null;
@@ -35,13 +35,13 @@ const Chips: React.FC<{ chips: Chip[] }> = ({ chips }) => {
                 fontSize: small ? 36 : 50,
                 fontWeight: 800,
                 letterSpacing: -1,
-                background: primary ? "#1D4ED8" : "rgba(255,255,255,0.94)",
-                color: primary ? "#fff" : "#14161B",
+                background: primary ? "#1B44E0" : "rgba(255,255,255,0.94)",
+                color: primary ? "#fff" : "#111214",
                 boxShadow: "0 18px 50px rgba(0,0,0,0.28)",
               }}
             >
               {c.kind === "check" ? (
-                <div style={{ width: 54, height: 54, borderRadius: 14, background: primary ? "rgba(255,255,255,0.22)" : "#1D4ED8", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36 }}>✓</div>
+                <div style={{ width: 54, height: 54, borderRadius: 14, background: primary ? "rgba(255,255,255,0.22)" : "#1B44E0", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 36 }}>✓</div>
               ) : null}
               {c.label}
               {c.kind === "button" ? <span style={{ fontSize: 40 }}>↗</span> : null}
@@ -86,7 +86,7 @@ export const PresenterScene: React.FC<Props> = ({ scene, frames }) => {
         // An overlay ends when its time is up, the next one starts, or the chips take the space.
         const natural = o.for !== undefined ? from + toFrame(o.for) : frames;
         const next = overlays[i + 1] ? toFrame(overlays[i + 1].at) : Infinity;
-        return <Keyword key={i} kicker={o.kicker} keyword={o.keyword} tone={o.tone ?? "lime"} on="dark" from={from} until={Math.min(natural, next, chipsStart)} shadow />;
+        return <Keyword key={i} kicker={o.kicker} keyword={o.keyword} tail={o.tail} tone={o.tone ?? "lime"} on="dark" from={from} until={Math.min(natural, next, chipsStart)} shadow />;
       })}
       {scene.chips?.length ? <Chips chips={scene.chips} /> : null}
       <LogoBug on="dark" />

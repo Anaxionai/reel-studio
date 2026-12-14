@@ -74,6 +74,6 @@
       "sub": "Link in bio",
       "say": "Comment your answer, and follow for the next one."
     },
-    { "type": "endcard", "duration": 2.6 }
+    { "type": "endcard", "duration": 1.5 }
   ]
 }

@@ -24,7 +24,7 @@ Two kinds of reel, both in the house style (`docs/STYLE.md`):
   from the scene start. `"mascot": true` on a text scene, or a `mascot` part, adds the AX Tutor icon.
 
 Scene types:
-- `presenter`: `overlays` (kicker + keyword, tone lime / red / white), `zooms` (punch in and out), `chips` (CTA chips, `click` adds the cursor).
+- `presenter`: `overlays` (kicker + keyword + optional `tail`, tone lime / red / white; the keyword cuts on in one frame), `zooms` (punch in and out), `chips` (CTA chips, `click` adds the cursor).
 - `insert`: `look` `light` (concepts, problems) or `dark` (product, code), optional `kicker` + `keyword`, then
   `parts`: `pill`, `text`, `table`, `code`, `list`, `slider`, `window`, `row`, `mascot`.
 - `clip`: a video in a `phone` / `browser` frame or `none` (full screen); `zoom`, `focus`, `zoomAt`;
@@ -54,7 +54,8 @@ Scene types:
 - **New insert part**: add its shape to `Part` in `src/types.ts`, a component and a case in `src/components/Parts.tsx`.
 - **Colours and fonts** live in `src/looks.ts` only. The AX Tutor icon is `src/components/Mascot.tsx` (placeholder art).
 - **Motion**: durations and easings live in `src/motion.ts`. Use them; do not invent per-scene timings.
-  Entrances ease out over 14 frames, exits ease in over 8, staggers are 2 frames. No linear moves.
+  Entrances ease out over 14 frames, exits ease in over 8, staggers are 2 frames. No linear moves,
+  except the slow push-in on insert scenes. The keyword never animates in: it cuts on.
 - Captions stay inside the safe zone (clear of the top 220 px and bottom 380 px, which the apps cover).
 
 ## Checks
