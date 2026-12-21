@@ -8,6 +8,9 @@ writing a spec or a new scene.
 
 ## Making a reel (the normal job: do NOT write new code for this)
 
+A NEW reel starts with the `new-reel` skill (`.claude/skills/new-reel`): offer options, play a voice sample,
+get the script approved, and only then do the steps below.
+
 1. Write `reels/<id>.json` (copy `reels/demo.json`; every field is documented in `src/types.ts`, `ReelSpec`).
 2. `npm run make -- <id> --draft` for a fast half-size preview, then without `--draft` for the final.
 3. Look at `out/<id>.sheet.jpg` (12 frames in one image) to check layout. Do not read the mp4.
