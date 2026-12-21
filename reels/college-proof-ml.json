@@ -1,0 +1,198 @@
+{
+  "id": "college-proof-ml",
+  "captions": "words",
+  "scenes": [
+    {
+      "type": "hook",
+      "mascot": true,
+      "text": "Degree done. *Zero* calls.",
+      "say": "Final year ആണോ? College ഒരിക്കലും പറഞ്ഞു തരാത്ത ഒരു കാര്യം പറയാം."
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "Degree ഒരു",
+      "keyword": "PROOF",
+      "tone": "red",
+      "say": "Degree പറയുന്നത് നിങ്ങൾ പഠിച്ചു എന്ന് മാത്രമാണ്. സ്വന്തമായി build ചെയ്യാൻ പറ്റുമോ എന്ന് അത് കാണിക്കുന്നില്ല.",
+      "parts": [
+        {
+          "part": "pill",
+          "text": "Your resume",
+          "tone": "blue"
+        },
+        {
+          "part": "list",
+          "title": "What it proves",
+          "rows": [
+            [
+              "Degree",
+              "you studied"
+            ],
+            [
+              "Courses",
+              "you watched"
+            ]
+          ],
+          "states": [
+            {
+              "at": 2.6,
+              "rows": [
+                [
+                  "Degree",
+                  "you studied"
+                ],
+                [
+                  "Courses",
+                  "you watched"
+                ],
+                [
+                  "Your own build",
+                  "missing"
+                ]
+              ]
+            }
+          ],
+          "at": 1.0
+        }
+      ],
+      "tail": "അല്ല"
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "ഓരോ phase-ന്റെയും അവസാനം ഒരു",
+      "keyword": "GATE",
+      "say": "Anaxion-ൽ ഓരോ phase-ഉം അവസാനിക്കുന്നത് ഒരു gate-ലാണ്. നിങ്ങൾ ഒരു real project build ചെയ്യും, ഒരു real person അത് sign off ചെയ്യും.",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Gate 3",
+          "tag": "BUILD REVIEW",
+          "parts": [
+            {
+              "part": "list",
+              "title": "Checklist",
+              "rows": [
+                [
+                  "Project built",
+                  "done"
+                ],
+                [
+                  "AI walkthrough",
+                  "running"
+                ],
+                [
+                  "Human sign-off",
+                  "waiting"
+                ]
+              ],
+              "states": [
+                {
+                  "at": 2.6,
+                  "rows": [
+                    [
+                      "Project built",
+                      "done"
+                    ],
+                    [
+                      "AI walkthrough",
+                      "passed"
+                    ],
+                    [
+                      "Human sign-off",
+                      "waiting"
+                    ]
+                  ]
+                },
+                {
+                  "at": 4.6,
+                  "rows": [
+                    [
+                      "Project built",
+                      "done"
+                    ],
+                    [
+                      "AI walkthrough",
+                      "passed"
+                    ],
+                    [
+                      "Human sign-off",
+                      "signed"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "പിന്നെ ഒരു voice",
+      "keyword": "AI INTERVIEWER",
+      "say": "പിന്നെ ഒരു voice AI interviewer നിങ്ങളെ drill ചെയ്യും, interview-ൽ freeze ആകുന്നത് നിർത്തുന്നത് വരെ.",
+      "parts": [
+        {
+          "part": "window",
+          "title": "AX · Interview drill",
+          "tag": "ROUND 2",
+          "parts": [
+            {
+              "part": "text",
+              "text": "Walk me through the project you built."
+            },
+            {
+              "part": "list",
+              "title": "Feedback",
+              "rows": [
+                [
+                  "Explained the design",
+                  "clear"
+                ]
+              ],
+              "states": [
+                {
+                  "at": 2.2,
+                  "rows": [
+                    [
+                      "Explained the design",
+                      "clear"
+                    ],
+                    [
+                      "Defended a trade-off",
+                      "retry"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Job *guarantee* ഇല്ല. Real proof.",
+      "say": "ഞങ്ങൾ job guarantee ചെയ്യുന്നില്ല. സത്യസന്ധമായി ആർക്കും അത് പറ്റില്ല. നിങ്ങൾക്ക് defend ചെയ്യാൻ പറ്റുന്ന work, അതാണ് ലക്ഷ്യം."
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "text": "Full-time. In person. *Kochi*.",
+      "sub": "Waitlist link in bio",
+      "say": "Full time, in person, കൊച്ചിയിൽ. Waitlist link bio-യിൽ ഉണ്ട്."
+    },
+    {
+      "type": "endcard",
+      "duration": 1.5
+    }
+  ],
+  "voice": {
+    "provider": "elevenlabs",
+    "model": "eleven_v3",
+    "voice": "JBFqnCBsd6RMkjVDRZzb"
+  }
+}
