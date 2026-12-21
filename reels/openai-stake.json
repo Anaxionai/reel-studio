@@ -1,0 +1,267 @@
+{
+  "id": "openai-stake",
+  "captions": "words",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "voice": "priya",
+    "language": "ml-IN",
+    "speed": 1.2
+  },
+  "scenes": [
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Not a company",
+      "keyword": "A COUNTRY.",
+      "tone": "lime",
+      "bg": "live",
+      "backdrop": {
+        "src": "bg/capitol.jpg"
+      },
+      "exit": "whip",
+      "say": "OpenAI-യെ വാങ്ങുന്നത് ഒരു company അല്ല. ഒരു country ആണ്.",
+      "parts": [
+        {
+          "part": "logo",
+          "name": "openai",
+          "size": 300,
+          "at": -1
+        },
+        {
+          "part": "mascot",
+          "size": 230,
+          "pose": "idle",
+          "mood": "surprised",
+          "at": -1,
+          "reacts": [
+            {
+              "at": 2.55,
+              "text": "🤯",
+              "for": 1.2
+            }
+          ]
+        }
+      ],
+      "punch": [
+        {
+          "at": 2.55,
+          "scale": 1.08
+        }
+      ],
+      "sfx": [
+        {
+          "at": 2.55,
+          "name": "impact-bass-1",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "US government",
+      "keyword": "5% SHARE",
+      "tone": "white",
+      "bg": "live",
+      "say": "US government-ന് five percent share. Price? Forty-two billion dollars.",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "pie",
+          "percent": 5,
+          "label": "5%",
+          "logo": "openai",
+          "at": 0,
+          "sliceAt": 1.08
+        },
+        {
+          "part": "count",
+          "to": 42,
+          "prefix": "$",
+          "suffix": "B",
+          "size": 230,
+          "at": 3.09
+        }
+      ],
+      "sfx": [
+        {
+          "at": 1.08,
+          "name": "whoosh"
+        }
+      ],
+      "punch": [
+        {
+          "at": 3.09,
+          "scale": 1.06
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Why?",
+      "keyword": "AGI",
+      "bg": "live",
+      "backdrop": {
+        "src": "bg/neural.jpg"
+      },
+      "say": "Why? മനുഷ്യൻ ചെയ്യുന്ന most jobs-ഉം ചെയ്യുന്ന AI ഉടനെ വരും എന്നാണ് experts പറയുന്നത്. അത് control ചെയ്യുന്നവർ next era rule ചെയ്യും.",
+      "parts": [
+        {
+          "part": "mascot",
+          "size": 260,
+          "pose": "explain",
+          "mood": "thinking",
+          "at": 0.2,
+          "reacts": [
+            {
+              "at": 2.85,
+              "text": "🧠"
+            },
+            {
+              "at": 6.65,
+              "text": "👑",
+              "for": 1.6
+            }
+          ]
+        },
+        {
+          "part": "pill",
+          "text": "Experts: very soon",
+          "tone": "blue",
+          "at": 3.99
+        },
+        {
+          "part": "text",
+          "text": "Whoever controls it rules the next era.",
+          "at": 5.56
+        }
+      ]
+    },
+    {
+      "type": "buildup",
+      "look": "dark",
+      "kicker": "Not just OpenAI",
+      "backdrop": {
+        "src": "bg/servers.jpg"
+      },
+      "exit": "zoom",
+      "say": "OpenAI മാത്രം അല്ല. Google, Meta, Anthropic. എല്ലാത്തിലും same shareholder വന്നാലോ?",
+      "steps": [
+        {
+          "at": 0.2,
+          "logo": "openai",
+          "text": "OpenAI",
+          "tag": "5%"
+        },
+        {
+          "at": 1.56,
+          "logo": "google",
+          "text": "Google",
+          "tag": "5%"
+        },
+        {
+          "at": 2.21,
+          "logo": "meta",
+          "text": "Meta",
+          "tag": "5%"
+        },
+        {
+          "at": 2.75,
+          "logo": "anthropic",
+          "text": "Anthropic",
+          "tag": "5%"
+        }
+      ],
+      "finale": {
+        "at": 3.7,
+        "text": "ALL OF THEM?",
+        "tone": "lime"
+      },
+      "sfx": [
+        {
+          "at": 3.7,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "AI profit",
+      "keyword": "WHO GETS PAID?",
+      "tone": "white",
+      "bg": "live",
+      "backdrop": {
+        "src": "bg/coins.jpg"
+      },
+      "exit": "whip",
+      "say": "ഇതുവരെ AI-യുടെ profit പോയത് കുറച്ച് billionaires-ന്റെ pocket-ലേക്ക്. ഇനി ഒരു share ഒരു രാജ്യത്തിന്റെ treasury-ലേക്ക്.",
+      "parts": [
+        {
+          "part": "mascot",
+          "size": 190,
+          "holds": "coin",
+          "at": 0.1,
+          "reacts": [
+            {
+              "at": 2.05,
+              "text": "💸"
+            },
+            {
+              "at": 5.09,
+              "text": "🏛️",
+              "for": 1.6
+            }
+          ]
+        },
+        {
+          "part": "flow",
+          "from": "A few billionaires",
+          "to": "A nation's treasury",
+          "turn": {
+            "at": 3.96
+          },
+          "at": 0.4
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "For now",
+      "keyword": "ONLY TALKS",
+      "bg": "live",
+      "say": "But ഇത് ഇപ്പോഴും talks മാത്രം ആണ്. Final ആയിട്ടില്ല.",
+      "parts": [
+        {
+          "part": "pill",
+          "text": "Not final",
+          "tone": "blue",
+          "at": 2.15
+        },
+        {
+          "part": "mascot",
+          "size": 280,
+          "pose": "shrug",
+          "enter": "peek",
+          "at": 1.01
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "mascotPose": "wave",
+      "text": "Should *India*?",
+      "sub": "Comment your opinion.",
+      "enter": "zoom",
+      "say": "India-യും ഇത് ചെയ്യണോ? നിങ്ങളുടെ opinion comment ചെയ്യൂ."
+    }
+  ]
+}

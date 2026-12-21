@@ -10,6 +10,8 @@
     "voice": "tsx scripts/voice.ts",
     "record": "tsx scripts/record.ts",
     "prep": "tsx scripts/prep.ts",
+    "bg": "tsx scripts/bg.ts",
+    "film": "tsx scripts/film.ts",
     "doctor": "tsx scripts/doctor.ts",
     "typecheck": "tsc --noEmit"
   },

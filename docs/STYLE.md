@@ -108,3 +108,38 @@ Two phases are visible. Until 3 Dec: **yellow** condensed keywords, cutaways as 
 blurred speaker, flat illustrations, and a light grey contact end card (wordmark, "Contact Us" chip, phone number) on
 almost every reel. From 5 Dec: **lime** keywords in the Z block, **full-frame** cutaways (code, product screens, pastel UI).
 reel-studio builds the later system. The card cutaway and the light contact end card are not built.
+
+## What the standout Shorts do (studied 14 Dec 2026)
+
+Twelve Shorts that beat their own channel's median (Zack D. Films, ByteByteGo, Kurzgesagt, Fireship, Dhruv Rathee,
+Think School, JR Studio, Vox, Johnny Harris). A small sample from very large channels: use it for format, not as proof.
+
+- The first frame already shows the subject (an object, a logo, a face) with a short question. No intro line.
+- Animated ones stay on one stage that changes, with 0 to 4 hard cuts in a minute; talking-head ones cut 10 to 30 times.
+- Real, recognisable things are on screen: logos, product screens, places. Abstract shapes alone are rare.
+- A character with a visible reaction carries the story where there is no presenter.
+- Animated standouts run 52 to 70 seconds.
+
+We take the structure, in our colours, type and mascot. We do not reuse anyone's footage, script or edit.
+
+## What we took from reference reels (21 Dec 2026)
+
+Six reels were studied frame by frame for technique only. We copy the method, never the artwork, script or edit.
+
+| Reference style | What makes it work | Where it lives here |
+|---|---|---|
+| Clean 3D explainer (objects, flying camera) | One world, no cuts: the camera travels to the next idea; objects change state on the spoken word | `scripts/blender/`, `npm run film`, `"backdrop": { "film": true }` |
+| 3D with 2D labels | Short labels pinned to the object being talked about, with a small heading | `tag` part |
+| Chip captions | Each word in its own chip, the spoken word filled with the accent | `"captionStyle": "pill"` |
+| Design-tool captions | Light running text, a selection box on the key word | `"captionStyle": "box"` |
+| Cartoon captions | Outlined capitals, the key word in colour | `"captionStyle": "bold"` |
+| Mascot inside the scene | The character stands in the world, looks at the thing, reacts on the reveal | 3D AX Tutor in `paper_fraud.py`; `reacts` on the 2D `mascot` part |
+| Layered stills | Subject cut out and moved in front of its background, dust in front | automatic on still backdrops (`"move"`) |
+
+Rules that came out of it:
+
+- A reveal gets three things on the same frame: the object changes, the camera jolts closer, a sound lands. Never one without the others.
+- The camera is already moving when a line starts and settles a moment after. It never sits dead still.
+- Keep the top third of a 3D frame dark and empty: the title block lives there. Keep the subject in the middle third; captions sit below it.
+- Mix 2D and 3D by job: 3D shows the thing happening, 2D names it (title, tag, caption). Do not repeat in 2D what the 3D already shows.
+- Not possible from scripts: film-quality human characters and hand-drawn cartoon scenes. Those need a video model or an illustrator.

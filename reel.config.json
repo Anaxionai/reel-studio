@@ -20,7 +20,9 @@
       "kokoro": { "voice": "af_heart", "speed": 1.0, "modelDir": "models/kokoro" },
       "windows": { "rate": 0 },
       "elevenlabs": { "keyEnv": "ELEVENLABS_API_KEY", "voice": "", "model": "eleven_multilingual_v2" },
-      "deepgram": { "keyEnv": "DEEPGRAM_API_KEY", "voice": "aura-2-thalia-en" }
+      "deepgram": { "keyEnv": "DEEPGRAM_API_KEY", "voice": "aura-2-thalia-en" },
+      "sarvam": { "keyEnv": "SARVAM_API_KEY", "model": "bulbul:v3", "voice": "", "language": "ml-IN" },
+      "gemini": { "keyEnv": "GEMINI_API_KEY", "model": "gemini-3.8-flash-tts", "voice": "Kore" }
     }
   },
   "stt": {

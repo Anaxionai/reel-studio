@@ -33,7 +33,8 @@ export const elevenlabs: TtsProvider = {
     const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${settings.voice}/with-timestamps?output_format=mp3_44100_128`, {
       method: "POST",
       headers: { "xi-api-key": keyFor(settings, "ELEVENLABS_API_KEY")!, "content-type": "application/json" },
-      body: JSON.stringify({ text, model_id: settings.model ?? "eleven_multilingual_v2" }),
+      // `speed` (0.7 to 1.2) is optional; Malayalam needs model eleven_v3 or newer.
+      body: JSON.stringify({ text, model_id: settings.model ?? "eleven_multilingual_v2", ...(settings.speed ? { voice_settings: { speed: Number(settings.speed) } } : {}) }),
     });
     if (!res.ok) throw new Error(`ElevenLabs ${res.status}: ${(await res.text()).slice(0, 300)}`);
     const j = (await res.json()) as { audio_base64: string; alignment?: Alignment };

@@ -1,0 +1,256 @@
+{
+  "id": "paper-fraud",
+  "captions": "words",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "voice": "priya",
+    "language": "ml-IN",
+    "speed": 1.2
+  },
+  "scenes": [
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Famous paper",
+      "keyword": "FAKE IMAGES.",
+      "tone": "red",
+      "bg": "live",
+      "exit": "whip",
+      "say": "Alzheimer's research-ലെ ഒരു famous paper. അതിലെ images fake ആയിരുന്നു.",
+      "parts": [
+        {
+          "part": "dupe",
+          "at": -1,
+          "labels": [
+            "Figure 2A",
+            "Figure 5C"
+          ]
+        },
+        {
+          "part": "mascot",
+          "size": 220,
+          "pose": "inspect",
+          "at": -1,
+          "reacts": [
+            {
+              "at": 3.48,
+              "text": "😳",
+              "for": 1.2
+            }
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "at": 3.48,
+          "name": "impact-bass-1",
+          "volume": 0.35
+        }
+      ],
+      "punch": [
+        {
+          "at": 3.48,
+          "scale": 1.08
+        }
+      ],
+      "backdrop": {
+        "src": "bg/brain.jpg",
+        "move": "push"
+      }
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Published in Nature",
+      "keyword": "2006",
+      "tone": "white",
+      "bg": "live",
+      "say": "2006-ൽ Nature-ൽ വന്ന paper. പതിനാറ് വർഷം ആരും കണ്ടുപിടിച്ചില്ല.",
+      "parts": [
+        {
+          "part": "count",
+          "to": 16,
+          "suffix": " YEARS",
+          "size": 200,
+          "label": "Nobody noticed",
+          "at": 2.61
+        },
+        {
+          "part": "mascot",
+          "size": 220,
+          "pose": "shrug",
+          "at": 3.41,
+          "reacts": [
+            {
+              "at": 3.71,
+              "text": "🙈",
+              "for": 1.4
+            }
+          ]
+        }
+      ],
+      "backdrop": {
+        "src": "bg/lab.jpg",
+        "dim": 0.45,
+        "move": "right"
+      }
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "A doctor zoomed in",
+      "keyword": "COPY. PASTE. ROTATE.",
+      "tone": "lime",
+      "bg": "live",
+      "say": "ഒടുവിൽ ഒരു doctor images zoom ചെയ്ത് നോക്കി. Copy, paste, rotate. 2024-ൽ paper retract ചെയ്തു.",
+      "parts": [
+        {
+          "part": "dupe",
+          "at": 0.2,
+          "match": {
+            "at": 3.49,
+            "text": "SAME IMAGE"
+          },
+          "stamp": {
+            "at": 5.67,
+            "text": "RETRACTED 2024"
+          }
+        }
+      ],
+      "sfx": [
+        {
+          "at": 3.49,
+          "name": "whoosh"
+        },
+        {
+          "at": 5.67,
+          "name": "impact-bass-1",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Not just one paper",
+      "keyword": "1 IN 26",
+      "tone": "white",
+      "bg": "live",
+      "say": "ഇത് ഒന്ന് മാത്രം അല്ല. ഒരു study-യിൽ, നൂറിൽ ഏകദേശം നാല് papers-ൽ image problems കണ്ടു.",
+      "parts": [
+        {
+          "part": "count",
+          "to": 3.8,
+          "decimals": 1,
+          "suffix": "%",
+          "size": 260,
+          "label": "of 20,621 papers had problem images",
+          "at": 2.66
+        },
+        {
+          "part": "pill",
+          "text": "Bik et al., mBio, 2016",
+          "tone": "blue",
+          "at": 3.33
+        },
+        {
+          "part": "mascot",
+          "size": 200,
+          "pose": "idle",
+          "mood": "surprised",
+          "at": 2.66,
+          "reacts": [
+            {
+              "at": 4.13,
+              "text": "😬",
+              "for": 1.6
+            }
+          ]
+        }
+      ],
+      "backdrop": {
+        "src": "bg/papers.jpg",
+        "dim": 0.8,
+        "move": "up"
+      }
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Human eyes vs",
+      "keyword": "AI SCAN",
+      "tone": "lime",
+      "bg": "live",
+      "backdrop": {
+        "src": "bg/scanner.jpg",
+        "move": "left"
+      },
+      "say": "മനുഷ്യൻ ഓരോ image-ഉം കണ്ണുകൊണ്ട് നോക്കണം. AI അത് വളരെ വേഗത്തിൽ scan ചെയ്യും.",
+      "parts": [
+        {
+          "part": "dupe",
+          "at": 0.2,
+          "scan": {
+            "at": 2.6
+          },
+          "match": {
+            "at": 3.4,
+            "text": "MATCH FOUND"
+          }
+        },
+        {
+          "part": "mascot",
+          "size": 200,
+          "pose": "inspect",
+          "at": 0.3
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Before publishing",
+      "keyword": "AI CHECK",
+      "tone": "lime",
+      "bg": "live",
+      "say": "2024 മുതൽ Science journals, publish ചെയ്യും മുമ്പ് images AI കൊണ്ട് check ചെയ്യുന്നു.",
+      "parts": [
+        {
+          "part": "mascot",
+          "size": 280,
+          "pose": "thumbsup",
+          "at": 2.48,
+          "reacts": [
+            {
+              "at": 4.97,
+              "text": "✅",
+              "for": 1.5
+            }
+          ]
+        },
+        {
+          "part": "pill",
+          "text": "Science journals · since 2024",
+          "tone": "blue",
+          "at": 0.96
+        }
+      ],
+      "sfx": [
+        {
+          "at": 4.97,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "mascot": true,
+      "mascotPose": "wave",
+      "text": "Will AI make science *honest*?",
+      "sub": "Comment your opinion.",
+      "enter": "zoom",
+      "say": "അപ്പോൾ AI, research-നെ കൂടുതൽ honest ആക്കുമോ? Comment ചെയ്യൂ."
+    }
+  ]
+}

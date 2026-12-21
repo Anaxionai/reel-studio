@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from "node:path";
 import { loadConfig } from "./lib/config";
 import { contactSheet } from "./lib/sheet";
-import { PUBLIC, ROOT, fromRoot, parseArgs, probe } from "./lib/tools";
+import { PUBLIC, ROOT, ffmpeg, fromRoot, parseArgs, probe } from "./lib/tools";
 import { trackWords } from "./lib/track";
 import { estimateWords } from "./lib/words";
 import { transcribe } from "./providers/stt";
@@ -62,7 +62,10 @@ mkdirSync(path.join(PUBLIC, genRel), { recursive: true });
 
 const captionMode: ReelProps["captions"] = spec.captions === false ? false : spec.captions === "whisper" ? "words" : spec.captions === "plain" || spec.captions === "words" ? spec.captions : config.captions;
 const anySpeech = spec.scenes.some((s) => s.say && s.from === undefined);
-const { provider: _p, ...voiceOverrides } = spec.voice ?? {};
+// `tempo` speeds the finished audio up or down after it is made (pitch kept). It is not sent to the
+// provider, so changing it never re-voices a line or spends quota.
+const { provider: _p, tempo: tempoRaw, ...voiceOverrides } = spec.voice ?? {};
+const tempo = Math.min(2, Math.max(0.5, Number(tempoRaw ?? 1)));
 const tts = anySpeech ? pickTts(config, flags.voice ?? spec.voice?.provider, voiceOverrides) : null;
 
 // The talk track: one presenter video that scenes cut from. Its captions come from the spec or a transcript.
@@ -97,7 +100,9 @@ for (const [i, raw] of spec.scenes.entries()) {
 
   if (scene.say && tts && !onTrack) {
     const hash = createHash("sha1").update(JSON.stringify([tts.provider.name, tts.settings, scene.say])).digest("hex").slice(0, 10);
-    audio = `${genRel}/s${n}-${hash}.${tts.provider.ext}`;
+    // Named by content only, so moving or removing a scene never re-voices a line. Older files carried the scene number.
+    const cached = readdirSync(path.join(PUBLIC, genRel)).find((f) => f.endsWith(`-${hash}.${tts.provider.ext}`));
+    audio = `${genRel}/${cached ?? `v-${hash}.${tts.provider.ext}`}`;
     const audioAbs = path.join(PUBLIC, audio);
     const wordsFile = `${audioAbs}.words.json`;
     if (!existsSync(audioAbs)) {
@@ -106,12 +111,33 @@ for (const [i, raw] of spec.scenes.entries()) {
       const timed = made.words ?? (spec.captions === "whisper" ? await transcribe(config, audioAbs) : null);
       if (timed) writeFileSync(wordsFile, JSON.stringify(timed));
     }
-    speech = probe(audioAbs).duration;
-    words = shift(existsSync(wordsFile) ? (JSON.parse(readFileSync(wordsFile, "utf8")) as Word[]) : estimateWords(scene.say, speech), LEAD);
+    let timed = existsSync(wordsFile) ? (JSON.parse(readFileSync(wordsFile, "utf8")) as Word[]) : null;
+    if (tempo !== 1) {
+      const fastRel = audio.replace(/\.(\w+)$/, `-t${Math.round(tempo * 100)}.$1`);
+      const fastAbs = path.join(PUBLIC, fastRel);
+      if (!existsSync(fastAbs)) ffmpeg(["-i", audioAbs, "-filter:a", `atempo=${tempo}`, fastAbs]);
+      audio = fastRel;
+      timed = timed?.map((w) => ({ ...w, start: w.start / tempo, end: w.end / tempo })) ?? null;
+    }
+    speech = probe(path.join(PUBLIC, audio)).duration;
+    words = shift(timed ?? estimateWords(scene.say, speech), LEAD);
   }
 
   let seconds = onTrack ? to - from : (scene.duration ?? (speech ? LEAD + speech + TAIL : SILENT));
   const resolved: ResolvedScene = { ...scene, seconds, audio, audioLead: LEAD, words };
+
+  if (scene.backdrop) {
+    const bgAbs = path.join(PUBLIC, scene.backdrop.src);
+    if (!existsSync(bgAbs)) throw new Error(`Scene ${n}: backdrop not found at public/${scene.backdrop.src}`);
+    if (/\.(mp4|webm|mov)$/i.test(bgAbs)) resolved.backdrop = { ...scene.backdrop, seconds: probe(bgAbs).duration, ...(scene.backdrop.film ? { startFrom: scenes.reduce((sum, s) => sum + s.seconds, 0) } : {}) };
+    else if (!scene.backdrop.flat) {
+      // Cut the bright subject out of the still as its own layer, so it can move in front of the rest.
+      const fg = `${genRel}/bg-${path.basename(bgAbs).replace(/\.\w+$/, "")}.fg.png`;
+      const fgAbs = path.join(PUBLIC, fg);
+      if (!existsSync(fgAbs)) ffmpeg(["-i", bgAbs, "-filter_complex", "[0]format=gray,lutyuv=y='clip((val-52)*3.4,0,255)',gblur=sigma=3[a];[0][a]alphamerge", "-frames:v", "1", fgAbs]);
+      resolved.backdrop = { ...scene.backdrop, fg };
+    }
+  }
 
   if (onTrack) {
     resolved.lines = slice(trackLines, from, to);
@@ -143,7 +169,7 @@ for (const [i, raw] of spec.scenes.entries()) {
   scenes.push(resolved);
 }
 
-const props: ReelProps = { theme: { ...config.theme, ...spec.theme }, brand: config.brand, captions: captionMode, progressBar: config.progressBar, music: spec.music, scenes };
+const props: ReelProps = { theme: { ...config.theme, ...spec.theme }, brand: config.brand, captions: captionMode, captionStyle: spec.captionStyle, progressBar: config.progressBar, music: spec.music, scenes };
 const propsFile = path.join(PUBLIC, genRel, "props.json");
 writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const total = scenes.reduce((sum, s) => sum + s.seconds, 0);
