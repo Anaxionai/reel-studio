@@ -1,0 +1,241 @@
+{
+  "id": "paper-fraud-3d",
+  "captions": "words",
+  "captionStyle": "pill",
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v3",
+    "voice": "priya",
+    "language": "ml-IN",
+    "speed": 1.2
+  },
+  "scenes": [
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Famous paper",
+      "keyword": "FAKE IMAGES.",
+      "tone": "red",
+      "say": "Alzheimer's research-ലെ ഒരു famous paper. അതിലെ images fake ആയിരുന്നു.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [
+        {
+          "part": "tag",
+          "label": "Figure 2A = 5C",
+          "text": "Same image, flipped",
+          "x": 700,
+          "y": 1010,
+          "tone": "red",
+          "at": 3.7
+        }
+      ],
+      "sfx": [
+        {
+          "at": 3.48,
+          "name": "impact-bass-1",
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Published in Nature",
+      "keyword": "2006",
+      "tone": "white",
+      "say": "2006-ൽ Nature-ൽ വന്ന paper. പതിനാറ് വർഷം ആരും കണ്ടുപിടിച്ചില്ല.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [
+        {
+          "part": "tag",
+          "label": "Published",
+          "text": "Nature, 2006",
+          "x": 420,
+          "y": 1120,
+          "tone": "white",
+          "at": 0.5,
+          "for": 2.2
+        },
+        {
+          "part": "tag",
+          "label": "Retracted",
+          "text": "only in 2024",
+          "x": 640,
+          "y": 760,
+          "tone": "lime",
+          "at": 3.6
+        }
+      ],
+      "tail": "16 years, nobody noticed"
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "A doctor zoomed in",
+      "keyword": "COPY. PASTE. ROTATE.",
+      "tone": "lime",
+      "say": "ഒടുവിൽ ഒരു doctor images zoom ചെയ്ത് നോക്കി. Copy, paste, rotate. 2024-ൽ paper retract ചെയ്തു.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [
+        {
+          "part": "tag",
+          "label": "Step 1",
+          "text": "Copy",
+          "x": 330,
+          "y": 900,
+          "tone": "white",
+          "at": 2.96,
+          "for": 1
+        },
+        {
+          "part": "tag",
+          "label": "Step 2",
+          "text": "Rotate 180°",
+          "x": 740,
+          "y": 880,
+          "tone": "lime",
+          "at": 4.08,
+          "for": 1.3
+        }
+      ],
+      "sfx": [
+        {
+          "at": 4.08,
+          "name": "whoosh"
+        },
+        {
+          "at": 5.67,
+          "name": "impact-bass-1",
+          "volume": 0.4
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Not just one paper",
+      "keyword": "3.8%",
+      "tone": "white",
+      "say": "ഇത് ഒന്ന് മാത്രം അല്ല. ഒരു study-യിൽ, നൂറിൽ ഏകദേശം നാല് papers-ൽ image problems കണ്ടു.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [
+        {
+          "part": "tag",
+          "label": "Bik et al., mBio 2016",
+          "text": "782 of 20,621 papers",
+          "x": 540,
+          "y": 1240,
+          "tone": "red",
+          "side": "down",
+          "at": 3.4
+        }
+      ],
+      "tail": "of 20,621 papers · Bik et al., mBio 2016"
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Human eyes vs",
+      "keyword": "AI SCAN",
+      "tone": "lime",
+      "say": "മനുഷ്യൻ ഓരോ image-ഉം കണ്ണുകൊണ്ട് നോക്കണം. AI അത് വളരെ വേഗത്തിൽ scan ചെയ്യും.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [
+        {
+          "part": "tag",
+          "label": "By eye",
+          "text": "One at a time",
+          "x": 330,
+          "y": 1150,
+          "tone": "white",
+          "at": 0.5,
+          "for": 1.9
+        },
+        {
+          "part": "tag",
+          "label": "AI",
+          "text": "Every image",
+          "x": 640,
+          "y": 820,
+          "tone": "lime",
+          "at": 2.9
+        }
+      ],
+      "sfx": [
+        {
+          "at": 2.6,
+          "name": "whoosh-cinematic",
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Before publishing",
+      "keyword": "AI CHECK",
+      "tone": "lime",
+      "say": "2024 മുതൽ Science journals, publish ചെയ്യും മുമ്പ് images AI കൊണ്ട് check ചെയ്യുന്നു.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [
+        {
+          "part": "tag",
+          "label": "Since 2024",
+          "text": "Science journals",
+          "x": 540,
+          "y": 1330,
+          "tone": "lime",
+          "side": "down",
+          "at": 1,
+          "for": 3.6
+        }
+      ],
+      "tail": "Science journals, since 2024",
+      "sfx": [
+        {
+          "at": 4.97,
+          "name": "pop"
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "Will AI make science",
+      "keyword": "HONEST?",
+      "tone": "lime",
+      "say": "അപ്പോൾ AI, research-നെ കൂടുതൽ honest ആക്കുമോ? Comment ചെയ്യൂ.",
+      "backdrop": {
+        "src": "bg/paper-fraud-3d-film.mp4",
+        "film": true,
+        "dim": 0.04
+      },
+      "parts": [],
+      "tail": "Comment your opinion."
+    }
+  ]
+}

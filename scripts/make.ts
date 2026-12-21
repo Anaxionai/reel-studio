@@ -129,7 +129,14 @@ for (const [i, raw] of spec.scenes.entries()) {
   if (scene.backdrop) {
     const bgAbs = path.join(PUBLIC, scene.backdrop.src);
     if (!existsSync(bgAbs)) throw new Error(`Scene ${n}: backdrop not found at public/${scene.backdrop.src}`);
-    if (/\.(mp4|webm|mov)$/i.test(bgAbs)) resolved.backdrop = { ...scene.backdrop, seconds: probe(bgAbs).duration };
+    if (/\.(mp4|webm|mov)$/i.test(bgAbs)) resolved.backdrop = { ...scene.backdrop, seconds: probe(bgAbs).duration, ...(scene.backdrop.film ? { startFrom: scenes.reduce((sum, s) => sum + s.seconds, 0) } : {}) };
+    else if (!scene.backdrop.flat) {
+      // Cut the bright subject out of the still as its own layer, so it can move in front of the rest.
+      const fg = `${genRel}/bg-${path.basename(bgAbs).replace(/\.\w+$/, "")}.fg.png`;
+      const fgAbs = path.join(PUBLIC, fg);
+      if (!existsSync(fgAbs)) ffmpeg(["-i", bgAbs, "-filter_complex", "[0]format=gray,lutyuv=y='clip((val-52)*3.4,0,255)',gblur=sigma=3[a];[0][a]alphamerge", "-frames:v", "1", fgAbs]);
+      resolved.backdrop = { ...scene.backdrop, fg };
+    }
   }
 
   if (onTrack) {
@@ -162,7 +169,7 @@ for (const [i, raw] of spec.scenes.entries()) {
   scenes.push(resolved);
 }
 
-const props: ReelProps = { theme: { ...config.theme, ...spec.theme }, brand: config.brand, captions: captionMode, progressBar: config.progressBar, music: spec.music, scenes };
+const props: ReelProps = { theme: { ...config.theme, ...spec.theme }, brand: config.brand, captions: captionMode, captionStyle: spec.captionStyle, progressBar: config.progressBar, music: spec.music, scenes };
 const propsFile = path.join(PUBLIC, genRel, "props.json");
 writeFileSync(propsFile, JSON.stringify(props, null, 2));
 const total = scenes.reduce((sum, s) => sum + s.seconds, 0);

@@ -1,0 +1,293 @@
+{
+  "id": "mascot-poses",
+  "captions": "words",
+  "scenes": [
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "AX Tutor",
+      "keyword": "IDLE / WAVE",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "idle"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "wave"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "AX Tutor",
+      "keyword": "EXPLAIN / SHRUG",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "explain"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "shrug"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "AX Tutor",
+      "keyword": "THUMBSUP / TYPING",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "thumbsup"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "typing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "AX Tutor",
+      "keyword": "JETPACK / PARACHUTE",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "jetpack"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "parachute"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "AX Tutor",
+      "keyword": "SIGN / CELEBRATE",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "sign"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "celebrate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "AX Tutor",
+      "keyword": "CURSOR",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "cursor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "dark",
+      "kicker": "AX Tutor",
+      "keyword": "HAPPY / WINK",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "idle",
+              "mood": "happy"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "idle",
+              "mood": "wink"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "insert",
+      "look": "light",
+      "kicker": "AX Tutor",
+      "keyword": "SAD / SURPRISED",
+      "duration": 3,
+      "bg": "live",
+      "parts": [
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "text",
+          "text": " ",
+          "at": 0
+        },
+        {
+          "part": "row",
+          "at": 0,
+          "parts": [
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "idle",
+              "mood": "sad"
+            },
+            {
+              "part": "mascot",
+              "size": 400,
+              "pose": "idle",
+              "mood": "surprised"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -28,10 +28,13 @@ Scene types:
 - `insert`: `look` `light` (concepts, problems) or `dark` (product, code), optional `kicker` + `keyword`, then
   `parts`: `pill`, `text`, `table`, `code`, `list`, `slider`, `window`, `row`, `mascot` (`mood`),
   `count` (number that counts up), `names` (chips that drop in, optional strike-through), `ledger` (list with one reveal).
+  `dupe` (two image panels; one turns round and matches the other, with optional scan line and stamp).
   Also `pie` (slice lights up and pulls out) and `flow` (coins change course from one box to another). `bg: "live"` adds a moving grid.
   Real things: `logo` (marks in `public/logos`, credits there), `news` (an attributed note in our own words, never a copy of the
   publisher's page), `image` (a photo you have the right to use). `names`, `ledger` and `pie` take logos too.
-  `mascot` takes `holds` (`coin`, `slice`) and `enter: "peek"`. A part with a negative `at` is already on screen in the first frame (cold open).
+  `mascot` takes `holds` (`coin`, `slice`) and `enter: "peek"`. `pose` gives it arms and legs and an action: `idle`, `wave`, `explain`, `shrug`,
+  `thumbsup`, `typing`, `jetpack`, `parachute`, `sign` (board text in `sign`), `celebrate`, `cursor`, `inspect` (magnifying glass). `mood` sets the face: `talk`, `happy`, `wink`, `sad`,
+  `surprised`, `thinking`. `reels/mascot-poses.json` shows them all; leave room above `parachute`, `sign`, `cursor` and `celebrate`. A part with a negative `at` is already on screen in the first frame (cold open).
 - `slam`: full-screen kinetic words, one `beats` entry per spoken beat.
 - `buildup`: one stage that builds up; each `steps` entry lands large, then shrinks onto a shelf when the next arrives; `finale` closes it.
 - Any scene: `sfx` plays files from `public/sfx` (at most 5 in a reel); `enter` / `exit` (`zoom`, `whip`) and `punch` are camera moves.
@@ -48,14 +51,40 @@ Scene types:
 - Generated backgrounds: `npm run bg -- "what to show" --out <name> [--kind image] [--image <still to animate>]` (Higgsfield, paid per run;
   ask before running it). The file lands in `public/bg/`; put it behind an insert, slam or buildup scene with `"backdrop": { "src": "bg/<name>.mp4" }`.
   Backgrounds only: no real people, and no generated footage presented as real news footage.
+  A still backdrop is never static: make cuts its bright subject out as a second layer, and the camera moves over both
+  (`"move"`: `push`, `pull`, `left`, `right`, `up`, `down`; picked for you if left out) with dust drifting in front. `"flat": true` keeps one layer;
+  raise `"dim"` when text sits over a busy picture.
+- 3D film (Blender, free): one continuous 3D shot that runs behind the whole reel, with the 2D titles, tags and captions on top.
+  See "3D + 2D reels" below.
 - Supplied clips go in `public/clips/`. Fix them with `npm run prep -- vertical|silence|trim|loud|sheet` (usage at the top of `scripts/prep.ts`).
+
+## 3D + 2D reels (`reels/paper-fraud-3d.json` is the worked example)
+
+The picture is a 3D film made by a Blender Python script; the voice, title block, pinned tags, captions and sound are the normal 2D reel on top.
+
+1. Write the spec with every scene an `insert` with `"parts": []` (or only `tag` parts) and
+   `"backdrop": { "src": "bg/<id>-film.mp4", "film": true, "dim": 0.04 }`. `film` makes each scene show its own stretch of one long clip.
+2. `npm run make -- <id> --no-render` voices the lines and writes the timings (`public/gen/<id>/props.json`). It stops at the missing film: that is expected.
+3. Write `scripts/blender/<name>.py` (copy `paper_fraud.py`). It reads the timings, so every 3D move is placed with `at(scene, seconds)` on the spoken word.
+   One world, stations in a row, one camera that travels instead of cutting, the 3D AX Tutor hopping along.
+4. `npm run film -- <id> --script scripts/blender/<name>.py --stills 60,125,440` renders a few small stills into `out/3d/<id>/stills`. Look at them and fix the script first.
+5. Render the frames. On a slow machine do not: `npm run film -- <id> --script ... --blend` saves `out/3d/<id>.blend`; render that on a faster
+   computer (Blender 5.3+, Render Animation), then `npm run film -- <id> --frames <folder of f_0001.png ...>`. On a fast machine leave out `--blend`.
+6. `npm run make -- <id> --draft`, look at the sheet, place the `tag` parts (x, y in frame pixels) on the 3D objects they name, then the final.
+
+Changing a spoken line changes the timings: re-run steps 2 and 5. Changing only titles, tags or captions needs step 6 only.
+The film, the frames and the .blend are not in git (large, and rebuilt from the script).
+
+- `tag` part: a 2D label pinned to a spot: `{ "part": "tag", "text", "x", "y", "label"?, "tone"?, "side"?: "up" | "down", "at"?, "for"? }`.
+- `"captionStyle"` on the reel (with `"captions": "words"`): `house`, `pill` (a chip per word, best over 3D and footage), `box`
+  (selection box on the spoken word), `bold` (outlined capitals).
 
 ## Configuration
 
 - `reel.config.json`: brand theme, default voice provider, fallback order, per-provider settings.
 - `.env`: API keys only (`.env.example` lists them). Never put keys in JSON or commit them.
-- `npm run doctor` shows which tools and providers are usable on this machine. `npm run voice -- "text" --provider <name>` tests a voice.
-- Free by default: Kokoro (local neural voice) then Windows voices; Whisper for transcription. Paid: ElevenLabs, Deepgram, Sarvam (Indian languages; no word timings, so use `"captions": "whisper"`).
+- `npm run doctor` shows which tools and providers are usable on this machine (Blender included; `winget install BlenderFoundation.Blender`). `npm run voice -- "text" --provider <name>` tests a voice.
+- Free by default: Kokoro (local neural voice) then Windows voices; Whisper for transcription. Paid: ElevenLabs, Deepgram, Sarvam (Indian languages; no word timings, so use `"captions": "whisper"`), Gemini (Malayalam and mixed speech; no word timings).
 
 ## Extending (follow these patterns; keep each addition to one file plus one registry line)
 

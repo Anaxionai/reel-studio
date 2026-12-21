@@ -21,7 +21,23 @@ export type VoiceSpec = { provider?: string; voice?: string; model?: string; spe
  * `from`/`to` (a cut from the talk track): there every `at` is talk-track time, as read off the transcript.
  */
 /** A clip or still from public/ behind a scene (for example a generated background). `seconds` is filled in by make. */
-export type Backdrop = { src: string; /** 0 to 1, how much it is darkened. Default 0.62. */ dim?: number; seconds?: number };
+export type BackdropMove = "push" | "pull" | "left" | "right" | "up" | "down";
+export type Backdrop = {
+  src: string;
+  /** 0 to 1, how much it is darkened. Default 0.62. */
+  dim?: number;
+  /** Camera move over a still. Left out, one is picked from the file name. */
+  move?: BackdropMove;
+  /** For a clip: true plays it as one film across the reel (this scene shows the stretch that matches its place in the reel). */
+  film?: boolean;
+  /** For a clip: start playing from this second and do not loop (scenes that share one long film). */
+  startFrom?: number;
+  /** true keeps a still as one layer (no cut-out subject moving in front of it). */
+  flat?: boolean;
+  /** Worked out by make: clip length, and the subject cut out of a still as its own layer. */
+  seconds?: number;
+  fg?: string;
+};
 
 type SceneCommon = {
   /** Voiceover line (synthetic voice). Not used in scenes cut from the talk track. */
@@ -55,6 +71,7 @@ export type TextSceneSpec = SceneCommon & {
   /** Show the animated AX Tutor icon; it "talks" in time with the voiceover. */
   mascot?: boolean;
   mascotMood?: MascotMood;
+  mascotPose?: MascotPose;
 };
 
 export type ClipSceneSpec = SceneCommon & {
@@ -95,13 +112,19 @@ export type PresenterSceneSpec = SceneCommon & {
   volume?: number;
 };
 
-export type MascotMood = "talk" | "surprised" | "thinking";
+/** The face. A pose picks a fitting one when this is left out. */
+export type MascotMood = "talk" | "surprised" | "thinking" | "happy" | "wink" | "sad";
+/** Gives the mascot arms and legs and an action. Leave out for the plain floating face. */
+export type MascotPose = "idle" | "wave" | "explain" | "shrug" | "thumbsup" | "typing" | "jetpack" | "parachute" | "sign" | "celebrate" | "cursor" | "inspect";
 export type MascotProp = "coin" | "slice";
 type PartCommon = { /** When the part appears. Default: staggered in order. */ at?: number };
 /** Building blocks of an insert, stacked top to bottom. */
 export type Part = PartCommon &
   (
     | { part: "pill"; text: string; tone?: Tone }
+    /** A 2D label pinned to a spot on the 1080x1920 frame (x, y in pixels), for pointing at something in a 3D film or footage.
+     *  `label` is a small heading above the text; `side` puts the chip above (default) or below the spot; `for` seconds, then it leaves. */
+    | { part: "tag"; text: string; x: number; y: number; label?: string; tone?: Tone; side?: "up" | "down"; for?: number }
     | { part: "text"; text: string }
     | { part: "table"; title: string; columns?: string[]; rows: string[][]; label?: string; tone?: "blue" | "red"; flagRow?: number }
     | { part: "code"; lines: string[]; highlight?: number | { at: number; line: number }[] }
@@ -110,11 +133,13 @@ export type Part = PartCommon &
     | { part: "window"; title: string; tag?: string; parts: Part[] }
     | { part: "row"; parts: Part[] }
     /** `holds` puts a prop in its hand; `enter: "peek"` slides it in from the right edge. */
-    | { part: "mascot"; size?: number; mood?: MascotMood; holds?: MascotProp; enter?: "peek" }
+    | { part: "mascot"; size?: number; mood?: MascotMood; /** Body action; `sign` is the text on the board for pose "sign". */ pose?: MascotPose; sign?: string; holds?: MascotProp; enter?: "peek"; /** Reaction bubbles beside it: an emoji or a word or two, each popping at `at` and staying `for` seconds (default 1.6). */ reacts?: { at: number; text: string; for?: number }[] }
     /** A company mark from public/logos/<name>.svg (single colour; see CREDITS.md there). */
     | { part: "logo"; name: string; size?: number; label?: string }
     /** An attributed news note in our own words and style. Never a copy of the publisher's page. */
     | { part: "news"; source: string; date?: string; text: string }
+    /** Two image panels that look different until the second turns round and matches the first. `scan` sweeps a line first; `stamp` slams a label on. */
+    | { part: "dupe"; labels?: [string, string]; match?: { at: number; text?: string }; scan?: { at: number }; stamp?: { at: number; text: string } }
     /** A photo or screenshot from public/, with a slow zoom. Use only images you have the right to use. */
     | { part: "image"; src: string; height?: number; caption?: string }
     /** A big number that counts up, for example 5% or $42 BILLION. */
@@ -172,6 +197,9 @@ export type ReelSpec = {
   /** false = no captions. "plain" = sentence captions (house style). "words" = word-by-word highlight.
    *  "whisper" = "words" with timings measured by the transcription provider. Default from reel.config.json. */
   captions?: boolean | "plain" | "words" | "whisper";
+  /** How word-by-word captions are drawn: house (accent colour), pill (a chip per word), box (selection box on the
+   *  spoken word) or bold (outlined capitals). Default house. */
+  captionStyle?: CaptionStyle;
   music?: { src: string; volume?: number };
   /** The presenter's talk video (relative to public/). Scenes with from/to cut from it and its
    *  sound runs under inserts, so the talk is continuous while the picture cuts away. */
@@ -181,6 +209,7 @@ export type ReelSpec = {
   scenes: SceneSpec[];
 };
 
+export type CaptionStyle = "house" | "pill" | "box" | "bold";
 export type Brand = { tagline: string; phone?: string; site?: string };
 
 export type ResolvedScene = SceneSpec & {
@@ -200,6 +229,7 @@ export type ReelProps = {
   theme: Theme;
   brand: Brand;
   captions: false | "plain" | "words";
+  captionStyle?: CaptionStyle;
   progressBar: boolean;
   music?: { src: string; volume?: number };
   scenes: ResolvedScene[];

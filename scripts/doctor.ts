@@ -1,6 +1,7 @@
 // Check that this machine can build reels:  npm run doctor
 import { existsSync } from "node:fs";
 import { loadConfig } from "./lib/config";
+import { findBlender } from "./film";
 import { find, fromRoot } from "./lib/tools";
 import { sttProviders } from "./providers/stt";
 import { ttsProviders } from "./providers/tts";
@@ -20,6 +21,7 @@ for (const [tool, why, required] of [
   if (!hit && required) missing++;
   line(Boolean(hit), tool, hit ?? `not found: ${why}`);
 }
+line(Boolean(findBlender()), "blender", findBlender() ?? "not found: 3D films (npm run film). winget install BlenderFoundation.Blender");
 line(existsSync(fromRoot("node_modules", "remotion")), "remotion", "video renderer (npm install)");
 line(existsSync(fromRoot("node_modules", "playwright")), "playwright", "website recording (npm install, then npx playwright install chromium)");
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { FONT, KEYWORD_FONT, LOOKS, MONO, TONE, toneColour } from "../looks";
-import { ENTER, easeIn, easeInOut, progress } from "../motion";
+import { ENTER, EXIT, easeIn, easeInOut, progress } from "../motion";
 import type { Look, Part, Word } from "../types";
 import { Cursor } from "./Cursor";
 import { toFrame } from "./Keyword";
@@ -324,13 +324,72 @@ const Flow: React.FC<{ part: Extract<Part, { part: "flow" }>; ctx: Ctx }> = ({ p
   );
 };
 
+/** A lab-style image panel: lanes of dark bands, drawn from a fixed pattern (our own drawing, not any paper's figure). */
+const BandPanel: React.FC<{ w: number; h: number }> = ({ w, h }) => (
+  <svg width={w} height={h} viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#D9DEE5" />
+    {Array.from({ length: 6 }, (_, lane) => [0, 1, 2].map((row) => {
+      const k = Math.abs(Math.sin(lane * 12.9898 + row * 78.233) * 43758.5453) % 1;
+      return <rect key={`${lane}-${row}`} x={30 + lane * 60 + (1 - k) * 6} y={48 + row * 84 + k * 14} width={34 + k * 14} height={12 + k * 16} rx="7" fill="#1B2230" opacity={0.25 + k * 0.75} />;
+    }))}
+  </svg>
+);
+
+/**
+ * Two "different" image panels. The second is the first turned upside down; at `match.at` it turns back
+ * and both light up red. `scan` sweeps a line over them first; `stamp` slams a label across.
+ */
+const Dupe: React.FC<{ part: Extract<Part, { part: "dupe" }>; ctx: Ctx }> = ({ part, ctx }) => {
+  const frame = useCurrentFrame();
+  const pal = LOOKS[ctx.look];
+  const W = 440, H = 330;
+  const turn = part.match ? progress(frame, toFrame(part.match.at), ENTER, easeInOut) : 0;
+  const lit = part.match ? progress(frame, toFrame(part.match.at) + ENTER - 2, 6) : 0;
+  const scan = part.scan ? progress(frame, toFrame(part.scan.at), 22, easeInOut) : 0;
+  const scanning = part.scan && scan > 0 && scan < 1;
+  const stamp = part.stamp ? progress(frame, toFrame(part.stamp.at), 6) : 0;
+  const panel = (label: string, rotate: number) => (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
+      <div style={{ position: "relative", width: W, height: H, borderRadius: 22, overflow: "hidden", border: `6px solid ${lit > 0.5 ? TONE.red : pal.cardBorder}`, boxShadow: lit > 0.5 ? `0 0 ${46 * lit}px ${TONE.red}88` : pal.cardShadow, transform: `rotate(${rotate}deg) scale(${1 + 0.04 * Math.sin(lit * Math.PI)})` }}>
+        <BandPanel w={W} h={H} />
+        {scanning ? <div style={{ position: "absolute", left: 0, right: 0, top: scan * H - 8, height: 16, background: TONE.lime, boxShadow: `0 0 40px 12px ${TONE.lime}` }} /> : null}
+      </div>
+      <div style={{ fontFamily: MONO, fontSize: 28, color: pal.muted }}>{label}</div>
+    </div>
+  );
+  return (
+    <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 18, width: "100%" }}>
+      <div style={{ display: "flex", gap: 28, justifyContent: "center" }}>
+        {panel(part.labels?.[0] ?? "Figure 2A", 0)}
+        {panel(part.labels?.[1] ?? "Figure 5C", 180 * (1 - turn))}
+      </div>
+      {part.match ? <div style={{ fontFamily: KEYWORD_FONT, fontWeight: 800, fontSize: 64, letterSpacing: "-0.04em", color: TONE.red, opacity: lit, transform: `scale(${1.3 - 0.3 * lit})` }}>{part.match.text ?? "SAME IMAGE"}</div> : null}
+      {part.stamp && stamp > 0 ? (
+        <div style={{ position: "absolute", top: H * 0.28, left: "50%", transform: `translateX(-50%) rotate(-9deg) scale(${1.7 - 0.7 * stamp})`, opacity: stamp, border: `10px solid ${TONE.red}`, color: TONE.red, background: ctx.look === "dark" ? "rgba(10,10,14,0.88)" : "rgba(255,255,255,0.92)", borderRadius: 18, padding: "10px 34px", fontFamily: KEYWORD_FONT, fontWeight: 800, fontSize: 92, letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{part.stamp.text}</div>
+      ) : null}
+    </div>
+  );
+};
+
 const MascotPart: React.FC<{ part: Extract<Part, { part: "mascot" }>; ctx: Ctx }> = ({ part, ctx }) => {
   const frame = useCurrentFrame();
   // Peek: slides in from the right edge with a small overshoot and a lean that settles.
   const p = part.enter === "peek" ? progress(frame, toFrame(part.at ?? 0), 14, back) : 1;
+  const size = part.size ?? 340;
   return (
-    <div style={{ transform: `translateX(${(1 - p) * 520}px) rotate(${(1 - p) * 14}deg)` }}>
-      <Mascot size={part.size ?? 340} words={ctx.words} dark={ctx.look === "dark"} mood={part.mood} holds={part.holds} />
+    <div style={{ position: "relative", marginBottom: part.pose ? size * 0.14 : 0, transform: `translateX(${(1 - p) * 520}px) rotate(${(1 - p) * 14}deg)` }}>
+      <Mascot size={size} words={ctx.words} dark={ctx.look === "dark"} mood={part.mood} pose={part.pose} sign={part.sign} holds={part.holds} />
+      {(part.reacts ?? []).map((r, i) => {
+        // Each bubble pops with a small overshoot, rocks a little, and shrinks away before the next one.
+        const from = toFrame(r.at);
+        const until = Math.min(from + toFrame(r.for ?? 1.6), part.reacts![i + 1] ? toFrame(part.reacts![i + 1].at) : Infinity);
+        if (frame < from || frame >= until) return null;
+        const pop = progress(frame, from, 10, back) * (1 - progress(frame, until - EXIT, EXIT, easeIn));
+        const emoji = [...r.text].length <= 2;
+        return (
+          <div key={i} style={{ position: "absolute", left: size * 0.86, top: -size * 0.3, transformOrigin: "0% 100%", transform: `scale(${pop}) rotate(${Math.sin((frame - from) / 7) * 3}deg)`, background: "#FFFFFF", color: "#14161B", borderRadius: size * 0.16, borderBottomLeftRadius: size * 0.03, padding: emoji ? `${size * 0.05}px ${size * 0.09}px` : `${size * 0.07}px ${size * 0.1}px`, fontFamily: FONT, fontWeight: 800, fontSize: emoji ? size * 0.3 : size * 0.15, lineHeight: 1.1, whiteSpace: "nowrap", boxShadow: "0 14px 40px rgba(0,0,0,0.35)" }}>{r.text}</div>
+        );
+      })}
     </div>
   );
 };
@@ -347,8 +406,10 @@ const PartView: React.FC<{ part: Part; ctx: Ctx }> = ({ part, ctx }) => {
     case "window": return <Window part={part} ctx={ctx} />;
     case "row": return <div style={{ display: "flex", gap: 28, width: "100%", alignItems: "flex-start", justifyContent: "center" }}><PartList parts={part.parts} ctx={ctx} /></div>;
     case "mascot": return <MascotPart part={part} ctx={ctx} />;
+    case "tag": return null; // drawn by the scene, pinned to the frame
     case "logo": return <LogoPart part={part} ctx={ctx} />;
     case "news": return <News part={part} ctx={ctx} />;
+    case "dupe": return <Dupe part={part} ctx={ctx} />;
     case "image": return <Picture part={part} ctx={ctx} />;
     case "count": return <Count part={part} ctx={ctx} />;
     case "names": return <Names part={part} ctx={ctx} />;

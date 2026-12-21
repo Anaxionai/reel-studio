@@ -78,7 +78,7 @@ const Camera: React.FC<{ scene: ResolvedScene; frames: number; children: React.R
 };
 
 export const Reel: React.FC<ReelProps> = (props) => {
-  const { theme, scenes, captions, music, progressBar } = props;
+  const { theme, scenes, captions, captionStyle, music, progressBar } = props;
   return (
     <AbsoluteFill style={{ fontFamily: FONT, color: theme.text }}>
       <Background theme={theme} />
@@ -102,7 +102,7 @@ export const Reel: React.FC<ReelProps> = (props) => {
                 </Sequence>
               ))}
               {scene.trackAudio ? <Audio src={staticFile(scene.trackAudio.src)} startFrom={Math.round(scene.trackAudio.startFrom * FPS)} /> : null}
-              {hasCaptions ? <Captions words={scene.words} lines={scene.lines} mode={captions} on={surface(scene)} theme={theme} /> : null}
+              {hasCaptions ? <Captions words={scene.words} lines={scene.lines} mode={captions} look={captionStyle} on={surface(scene)} theme={theme} /> : null}
             </Series.Sequence>
           );
         })}
